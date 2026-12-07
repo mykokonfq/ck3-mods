@@ -1,0 +1,33 @@
+# ============ DARK GRIMOIRE — Scripted effects & triggers ============
+
+# ---------- Триггер: персонаж — ведьма любой ступени ----------
+dg_is_witch_trigger = {
+	or = {
+		has_trait = dg_witch_stage_1
+		has_trait = dg_witch_stage_2
+		has_trait = dg_witch_stage_3
+		has_trait = dg_witch_stage_4
+	}
+}
+
+# ---------- Эффект: полное снятие тёмного пути (покаяние/разоблачение) ----------
+dg_effect_abandon_dark_path = {
+	remove_trait = dg_witch_stage_1
+	remove_trait = dg_witch_stage_2
+	remove_trait = dg_witch_stage_3
+	remove_trait = dg_witch_stage_4
+	remove_character_modifier = dg_demon_patron
+	remove_character_modifier = dg_ritual_cooldown
+	remove_character_modifier = dg_dynasty_curse_cooldown
+	if = {
+		limit = { has_variable = dg_has_secret }
+		delete_variable = dg_has_secret
+	}
+}
+
+# ---------- Эффект: раскрытие секрета ведовства ----------
+dg_effect_expose_witch = {
+	custom_tooltip = dg_tt_exposed
+	add_character_modifier = dg_exposure_pending
+	trigger_event = { id = darkgrimoire.0099 days = 10 }
+}

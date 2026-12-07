@@ -1,0 +1,66 @@
+# ============ DARK GRIMOIRE — Проклятие династии (ПКМ-взаимодействие) ============
+# Доступно только на 4-й ступени с демоном-покровителем.
+# Цель — глава другой династии; проклинаются все живые члены его династии.
+
+dg_dynasty_curse_interaction = {
+	interface = diplomatic
+	interface_priority = 100
+	common_interaction = no
+	icon = evil_pact
+
+	category = interaction_category_evil
+	desc = dg_dynasty_curse_interaction
+
+	# Автопринятие: это тёмный ритуал, жертва не может отказаться
+	auto_accept = yes
+
+	minimum_distance = 0
+
+	is_shown = {
+		scope:actor = {
+			age >= 16
+			has_trait = dg_witch_stage_4
+			has_character_modifier = dg_demon_patron
+		}
+		scope:recipient = {
+			age >= 6
+			NOR = {
+				is_close_family_of = scope:actor
+				dynasty = scope:actor
+			}
+			# Только глава целевой династии
+			dynasty_head = this
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			NOT = { has_character_modifier = dg_dynasty_curse_cooldown }
+			piety >= 300
+			stress < 95
+		}
+	}
+
+	on_accept = {
+		scope:recipient = { save_scope_as = curse_target_head }
+		scope:actor = {
+			add_piety = -300
+			add_stress = 50
+			add_character_modifier = dg_dynasty_curse_cooldown
+			add_dread = 20
+			trigger_event = { id = darkgrimoire.0040 days = 7 }
+		}
+	}
+
+	on_decline = {}
+
+	ai_frequency = 60
+
+	ai_potential = {
+		always = no # пусть ИИ не спамит великий ритуал без нужды; включите при желании
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}

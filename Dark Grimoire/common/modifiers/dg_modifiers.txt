@@ -1,0 +1,41 @@
+# ============ DARK GRIMOIRE — Модификаторы ============
+
+# Демон-покровитель (появляется на 4-й ступени, выдаётся событием dg.0020)
+dg_demon_patron = {
+	icon = evil_pact
+	health = 1.5
+	intrigue_skill_add = 5
+	learning_skill_add = 5
+	dread_gain_mult = 0.5
+	scheme_power_add = 5
+	opinion = { base = -10 }
+}
+
+# Родовое проклятие династии (вешается на каждого проклятого члена рода)
+dg_blood_curse = {
+	icon = cursed
+	health = -1.5
+	fertility = -0.5
+	dread_gain_mult = 0.1
+	opinion = { base = -15 }
+	years = 30
+}
+
+# Кулдаун великого ритуала проклятия династии
+dg_dynasty_curse_cooldown = {
+	icon = ritual_generale
+	years = 5
+}
+
+# Кулдаун повышения ступени ведовства
+dg_ritual_cooldown = {
+	icon = meditation
+	years = 3
+}
+
+# "Метка" того, что ведовство было раскрыто — готовимся к последствиям
+dg_exposure_pending = {
+	icon = whispering_skull
+	hidden = yes
+	days = 30
+}
