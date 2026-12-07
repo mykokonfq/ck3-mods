@@ -1,0 +1,76 @@
+﻿l_russian:
+ ### Diplomacy ###
+ DIAnd1: " и "
+ DIAnd2: ""
+ DIOf1: " из "
+ DIOf2: ""
+ # Primary Character #
+ DI_primary_character_0: "Первичный Персонаж"
+ DI_primary_character_1: "[GetPlayer.MakeScope.Var('DI_primary_character').Char.GetNameNoTooltip]"
+ DI_primary_character_2: ""
+ # Secondary Character #
+ DI_secondary_character_0: "Вторичный Персонаж"
+ DI_secondary_character_1: "[GetPlayer.MakeScope.Var('DI_secondary_character').Char.GetNameNoTooltip]"
+ # Tertiary Character #
+ DI_tertiary_character_0: "Третичный Персонаж"
+ DI_tertiary_character_1: "[GetPlayer.MakeScope.Var('DI_tertiary_character').Char.GetNameNoTooltip]" 
+ DI_tertiary_character_2: ""
+ ### Family ###
+ DIAdopt: "усыновить "
+ DIAdopts: "усыновления "
+
+ DI_father_check_1: "Сделать отца [GetPlayer.Custom('DI_flip_primary_character')] настоящим отцом."
+ DI_father_check_2: "[GetPlayer.MakeScope.Var('DI_primary_character').Char.GetFather.GetNameNoTooltip] становиться реальным отцом [GetPlayer.Custom('DI_flip_primary_character')]."
+ DI_betrothed_check_1: "[GetPlayer.Custom('DI_flip_primary_character')] разрывает свою помолвку."
+ DI_betrothed_check_2: "[GetPlayer.MakeScope.Var('DI_primary_character').Char.GetNameNoTooltip] разрывает свою помолвку с [GetPlayer.MakeScope.Var('DI_primary_character').Char.GetBetrothed.GetNameNoTooltip]."
+
+ DI_choose_primary_character: "\n#color_yellow Необходимо выбрать первичного персонажа.#!"
+ DI_choose_secondary_character: "\n#color_yellow Необходимо выбрать вторичного персонажа.#!"
+ DI_choose_tertiary_character: "\n#color_yellow Необходимо выбрать третичного персонажа.#!"
+ DI_choose_primary_and_secondary_characters: "[Localize('DI_choose_primary_character')][Localize('DI_choose_secondary_character')]"
+ DI_choose_primary_and_tertiary_characters: "[Localize('DI_choose_primary_character')][Localize('DI_choose_tertiary_character')]"
+
+ ### Adoption Localization Strings ###
+ DI_adoption_triggered_desc_1: "\n#color_yellow [GetPlayer.MakeScope.Var('DI_primary_character').Char.GetNameNoTooltip] должен быть старше чем [GetPlayer.MakeScope.Var('DI_secondary_character').Char.GetNameNoTooltip].#!"
+ DI_adoption_triggered_desc_2: "\n#color_yellow [GetPlayer.MakeScope.Var('DI_tertiary_character').Char.GetNameNoTooltip] должен быть старше чем [GetPlayer.MakeScope.Var('DI_secondary_character').Char.GetNameNoTooltip].#!"
+ DI_adoption_triggered_desc_3: "\n#color_yellow [GetPlayer.MakeScope.Var('DI_primary_character').Char.GetNameNoTooltip] и [GetPlayer.MakeScope.Var('DI_tertiary_character').Char.GetNameNoTooltip] уже родители [GetPlayer.MakeScope.Var('DI_secondary_character').Char.GetNameNoTooltip].#!"
+ DI_adoption_triggered_desc_4: "\n#color_yellow Не может быть двух родителей мужского пола.#!"
+ DI_adoption_triggered_desc_5: "\n#color_yellow Не может быть двух родителей женского пола.#!"
+ 
+ ### Adoption House Localization Strings ###
+ DI_adoption_house_triggered_desc_1: "\n#color_yellow [GetPlayer.MakeScope.Var('DI_secondary_character').Char.GetNameNoTooltip] уже член Дома [GetPlayer.MakeScope.Var('DI_primary_character').Char.GetHouse.GetBaseName].#!"
+
+ ### Custom Cadet Branch Localization Strings ###
+ DI_cadet_branch_triggered_desc_1: "\n#color_yellow [GetPlayer.MakeScope.Var('DI_primary_character').Char.GetNameNoTooltip] не должен быть главой династии.#!"
+ DI_cadet_branch_triggered_desc_2: "\n#color_yellow [GetPlayer.MakeScope.Var('DI_primary_character').Char.GetNameNoTooltip] не должен быть главой дома.#!"
+ DI_cadet_branch_triggered_desc_3: "[Localize('DI_cadet_branch_triggered_desc_1')][Localize('DI_cadet_branch_triggered_desc_2')]"
+
+ ### Custom Pregnancy Localization Strings ###
+ DI_pregnancy_triggered_desc_1: "\n#color_yellow Не может быть двух мужских персонажей..#!"
+ DI_pregnancy_triggered_desc_2: "\n#color_yellow Не может быть двух женских персонажей..#!"
+ DI_pregnancy_triggered_desc_3: "\n#color_yellow [GetPlayer.MakeScope.Var('DI_primary_character').Char.GetNameNoTooltip] должна быть беременной.#!"
+
+ ### Custom Set Real Father Localization Strings ###
+ DI_set_real_father_triggered_desc_1: "\n#color_yellow [GetPlayer.MakeScope.Var('DI_secondary_character').Char.GetNameNoTooltip] уже реальный отец [GetPlayer.MakeScope.Var('DI_primary_character').Char.GetNameNoTooltip].#!"
+ DI_set_real_father_triggered_desc_2: "\n#color_yellow Настоящий отец должен быть мужчиной.#!"
+ DI_set_real_father_triggered_desc_3: "\n#color_yellow Настоящий отец должен быть старше ребенка.#!"
+ DI_set_father_as_real_father_triggered_desc_1: "\n#color_yellow [GetPlayer.MakeScope.Var('DI_primary_character').Char.GetNameNoTooltip] не имеет отца.#!"
+ DI_set_father_as_real_father_triggered_desc_2: "\n#color_yellow [GetPlayer.MakeScope.Var('DI_primary_character').Char.GetFather.GetNameNoTooltip] уже реальный отец [GetPlayer.MakeScope.Var('DI_primary_character').Char.GetNameNoTooltip].#!"
+
+ ### Custom Marry Localization Strings ###
+ DI_marry_triggered_desc_1: "\n#color_yellow [GetPlayer.MakeScope.Var('DI_primary_character').Char.GetNameNoTooltip] уже в браке с [GetPlayer.MakeScope.Var('DI_primary_character').Char.GetPrimarySpouse.GetNameNoTooltip].#!"
+ DI_marry_triggered_desc_2: "\n#color_yellow [GetPlayer.MakeScope.Var('DI_tertiary_character').Char.GetNameNoTooltip] уже в браке с [GetPlayer.MakeScope.Var('DI_tertiary_character').Char.GetPrimarySpouse.GetNameNoTooltip].#!"
+ DI_marry_triggered_desc_3: "[Localize('DI_marry_triggered_desc_1')][Localize('DI_marry_triggered_desc_2')]"
+
+ ### Custom Betrothal Localization Strings ###
+ DI_betrothal_triggered_desc_1: "\n#color_yellow [GetPlayer.MakeScope.Var('DI_primary_character').Char.GetNameNoTooltip] уже в помолвке с [GetPlayer.MakeScope.Var('DI_primary_character').Char.GetPrimarySpouse.GetNameNoTooltip].#!"
+ DI_betrothal_triggered_desc_2: "\n#color_yellow [GetPlayer.MakeScope.Var('DI_tertiary_character').Char.GetNameNoTooltip] уже в помолвке с [GetPlayer.MakeScope.Var('DI_tertiary_character').Char.GetPrimarySpouse.GetNameNoTooltip].#!"
+ DI_break_betrothal_triggered_desc_1: "\n#color_yellow [GetPlayer.MakeScope.Var('DI_primary_character').Char.GetNameNoTooltip] не в помолвке.#!"
+
+ ### Custom Divorce Localization Strings ###
+ DI_divorce_triggered_desc_1: "\n#color_yellow [GetPlayer.MakeScope.Var('DI_primary_character').Char.GetNameNoTooltip] не в браке с [GetPlayer.MakeScope.Var('DI_tertiary_character').Char.GetNameNoTooltip].#!"
+
+ ### Custom Make Siblings Localization Strings ###
+ DI_make_siblings_triggered_desc_1: "\n#color_yellow [GetPlayer.MakeScope.Var('DI_primary_character').Char.GetNameNoTooltip] и [GetPlayer.MakeScope.Var('DI_secondary_character').Char.GetNameNoTooltip] уже братья/сестры.#!"
+ DI_make_siblings_triggered_desc_2: "\n#color_yellow [GetPlayer.MakeScope.Var('DI_primary_character').Char.GetNameNoTooltip] родитель [GetPlayer.MakeScope.Var('DI_secondary_character').Char.GetNameNoTooltip].#!"
+ DI_make_siblings_triggered_desc_3: "\n#color_yellow [GetPlayer.MakeScope.Var('DI_secondary_character').Char.GetNameNoTooltip] родитель [GetPlayer.MakeScope.Var('DI_primary_character').Char.GetNameNoTooltip].#!"

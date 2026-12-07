@@ -1,0 +1,16 @@
+﻿l_russian:
+
+ # === DI UPDATER TOOL: ERA BUTTONS (AUTO-GENERATED) ===
+ # Generated from CK3 common/culture/eras/*.txt
+
+ DI_add_tribal_innovations: "Добавить Племенные"
+ DI_remove_tribal_innovations: "Удалить Племенные"
+
+ DI_add_early_medieval_innovations: "Добавить Раннесредневековые"
+ DI_remove_early_medieval_innovations: "Удалить Раннесредневековые"
+
+ DI_add_high_medieval_innovations: "Добавить Высокосредневековые"
+ DI_remove_high_medieval_innovations: "Удалить Высокосредневековые"
+
+ DI_add_late_medieval_innovations: "Добавить Позднесредневековые"
+ DI_remove_late_medieval_innovations: "Удалить Позднесредневековые"
