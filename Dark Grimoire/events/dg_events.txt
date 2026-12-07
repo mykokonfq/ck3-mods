@@ -1,0 +1,346 @@
+# ============ DARK GRIMOIRE — События ============
+# namespace: darkgrimoire
+
+# ---------------------------------------------------------------
+# dg.0001 — Вступление в ведовство (ролевое событие-подтверждение)
+# ---------------------------------------------------------------
+darkgrimoire.0001 = {
+	type = character_event
+	title = darkgrimoire.0001.t
+	desc = darkgrimoire.0001.d
+	theme = learning_lifestyle_event
+	left_portrait = {
+		character = root
+		animation = rapture
+	}
+
+	immediate = {
+		save_scope_as = dg_actor
+	}
+
+	option = {
+		name = darkgrimoire.0001.a
+		trigger_event = { id = darkgrimoire.0090 days = 365 }
+	}
+}
+
+# ---------------------------------------------------------------
+# dg.0010 / dg.0011 — Ролевые события повышения ступени II и III
+# ---------------------------------------------------------------
+darkgrimoire.0010 = {
+	type = character_event
+	title = darkgrimoire.0010.t
+	desc = darkgrimoire.0010.d
+	theme = intrigue_lifestyle_event
+	left_portrait = {
+		character = root
+		animation = plot_revealed
+	}
+
+	option = {
+		name = darkgrimoire.0010.a
+		add_stress = -10
+	}
+}
+
+darkgrimoire.0011 = {
+	type = character_event
+	title = darkgrimoire.0011.t
+	desc = darkgrimoire.0011.d
+	theme = intrigue_lifestyle_event
+	left_portrait = {
+		character = root
+		animation = evil_scheme
+	}
+
+	option = {
+		name = darkgrimoire.0011.a
+		add_dread = 5
+	}
+}
+
+# ---------------------------------------------------------------
+# dg.0020 — Демон-покровитель (финальный ритуал IV ступени)
+# ---------------------------------------------------------------
+darkgrimoire.0020 = {
+	type = character_event
+	title = darkgrimoire.0020.t
+	desc = darkgrimoire.0020.d
+	theme = secret_reveling_event
+	left_portrait = {
+		character = root
+		animation = rapture
+	}
+
+	trigger = {
+		has_trait = dg_witch_stage_4
+	}
+
+	immediate = {
+		save_scope_as = dg_actor
+	}
+
+	# Сделка заключена: демон привязан к тебе
+	option = {
+		name = darkgrimoire.0020.a
+		add_character_modifier = dg_demon_patron
+		add_stress = -20
+	}
+
+	# Слабость духа: демон вырывает часть души (больше стресса, риск разоблачения)
+	option = {
+		name = darkgrimoire.0020.b
+		add_character_modifier = dg_demon_patron
+		add_stress = 25
+		random_list = {
+			70 = {}
+			30 = { trigger_event = { id = darkgrimoire.0099 days = 10 } }
+		}
+	}
+}
+
+# ---------------------------------------------------------------
+# dg.0030 — Отказ от тёмного пути
+# ---------------------------------------------------------------
+darkgrimoire.0030 = {
+	type = character_event
+	title = darkgrimoire.0030.t
+	desc = darkgrimoire.0030.d
+	theme = devotion_events
+	left_portrait = {
+		character = root
+		animation = prayer
+	}
+
+	option = {
+		name = darkgrimoire.0030.a
+		add_piety = 50
+	}
+}
+
+# ---------------------------------------------------------------
+# dg.0040 — ВЕЛИКИЙ РИТУАЛ: проклятие династии
+# Обход всех живых членов целевой династии; для каждого —
+# отдельное состязание в Учёности (шанс 10%..90%),
+# при успехе: dg_blood_curse + трейт disfigured.
+# ---------------------------------------------------------------
+darkgrimoire.0040 = {
+	type = character_event
+	title = darkgrimoire.0040.t
+	desc = darkgrimoire.0040.d
+	theme = secret_reveling_event
+	left_portrait = {
+		character = root
+		animation = evil_scheme
+	}
+
+	trigger = {
+		has_trait = dg_witch_stage_4
+		has_character_modifier = dg_demon_patron
+		exists = event_target:curse_target_head
+	}
+
+	immediate = {
+		event_target:curse_target_head = { save_scope_as = target_head }
+		# Счётчики итогов ритуала
+		set_variable = { name = dg_cursed_count value = 0 }
+		set_variable = { name = dg_survivors_count value = 0 }
+
+		# Обходим ВСЕХ живых членов династии цели
+		target_head.dynasty = {
+			every_dynasty_member = {
+				limit = {
+					is_alive = yes
+					NOT = { is_close_family_of = root }
+				}
+				save_scope_as = curse_victim
+
+				# Состязание в Учёности:
+				# шанс = 50 + (Learning_кастующего - Learning_жертвы) * 8, лимит 10..90
+				root = {
+					set_variable = {
+						name = dg_chance
+						value = {
+							add = learning
+							subtract = scope:curse_victim.learning
+							multiply = 8
+							add = 50
+						}
+					}
+					if = {
+						limit = { var:dg_chance < 10 }
+						set_variable = { name = dg_chance value = 10 }
+					}
+					else_if = {
+						limit = { var:dg_chance > 90 }
+						set_variable = { name = dg_chance value = 90 }
+					}
+				}
+
+				# Проверка успеха отдельно для ЭТОГО члена династии
+				random_list = {
+					variable:root.dg_chance = {
+						modifier = {
+							add = 5
+							root = { has_trait = sadist }
+						}
+						# --- ПРОКЛЯТИЕ СРАБОТАЛО ---
+						custom_tooltip = dg_tt_curse_hit
+						add_character_modifier = dg_blood_curse
+						if = {
+							limit = { NOT = { has_trait = disfigured } }
+							add_trait_force_tooltip = disfigured
+						}
+						else = { custom_tooltip = dg_tt_already_disfigured }
+						add_stress = 15
+						root = {
+							change_variable = { name = dg_cursed_count add = 1 }
+							add_dread = 5
+						}
+					}
+					100 = {
+						# --- ПРОКЛЯТИЕ ОТРАЖЕНО СИЛОЙ ДУХА ЖЕРТВЫ ---
+						custom_tooltip = dg_tt_curse_resisted
+						root = { change_variable = { name = dg_survivors_count add = 1 } }
+					}
+				}
+			}
+		}
+
+		# Небольшой шанс раскрытия секрета ведовства (~15%)
+		random_list = {
+			85 = { custom_tooltip = dg_tt_secret_safe }
+			15 = {
+				custom_tooltip = dg_tt_exposed
+				trigger_event = { id = darkgrimoire.0099 days = 10 }
+			}
+		}
+	}
+
+	option = {
+		name = darkgrimoire.0040.a
+		if = {
+			limit = { var:dg_cursed_count > 0 }
+			add_piety = -50
+			trigger_event = { id = darkgrimoire.0041 }
+		}
+		else = {
+			add_stress = 20
+			custom_tooltip = dg_tt_no_one_cursed
+		}
+	}
+}
+
+# ---------------------------------------------------------------
+# dg.0041 — Отчёт о ритуале (число проклятых/устоявших)
+# ---------------------------------------------------------------
+darkgrimoire.0041 = {
+	type = character_event
+	title = darkgrimoire.0041.t
+	desc = darkgrimoire.0041.d
+	theme = secret_reveling_event
+	left_portrait = {
+		character = root
+		animation = contemplation
+	}
+
+	option = {
+		name = darkgrimoire.0041.a
+	}
+}
+
+# ---------------------------------------------------------------
+# dg.0090 — Случайное ролевое событие ведьмы
+# ---------------------------------------------------------------
+darkgrimoire.0090 = {
+	type = character_event
+	title = darkgrimoire.0090.t
+	desc = darkgrimoire.0090.d
+	theme = stress_events
+
+	trigger = {
+		is_alive = yes
+		or = {
+			has_trait = dg_witch_stage_1
+			has_trait = dg_witch_stage_2
+			has_trait = dg_witch_stage_3
+			has_trait = dg_witch_stage_4
+		}
+	}
+
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+
+	# Шёпот бездны звучит всё громче...
+	option = {
+		name = darkgrimoire.0090.a
+		add_stress = 10
+		add_learning_xp = 100
+	}
+
+	# Ответить шёпоту — накормить демона
+	option = {
+		name = darkgrimoire.0090.b
+		add_dread = 5
+		add_piety = -30
+	}
+}
+
+# ---------------------------------------------------------------
+# dg.0099 — РАЗОБЛАЧЕНИЕ ВЕДОВСТВА
+# ---------------------------------------------------------------
+darkgrimoire.0099 = {
+	type = character_event
+	title = darkgrimoire.0099.t
+	desc = darkgrimoire.0099.d
+	theme = secret_reveling_event
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+
+	trigger = {
+		is_alive = yes
+		or = {
+			has_trait = dg_witch_stage_1
+			has_trait = dg_witch_stage_2
+			has_trait = dg_witch_stage_3
+			has_trait = dg_witch_stage_4
+		}
+	}
+
+	immediate = {
+		save_scope_as = exposed_witch
+	}
+
+	# Откупиться: золото гасит скандал
+	option = {
+		name = darkgrimoire.0099.a
+		trigger = { gold >= 200 }
+		add_gold = -200
+		add_prestige = -100
+	}
+
+	# Покаяться: теряешь ступени, но сохраняешь жизнь и репутацию
+	option = {
+		name = darkgrimoire.0099.b
+		remove_trait = dg_witch_stage_4
+		remove_trait = dg_witch_stage_3
+		remove_trait = dg_witch_stage_2
+		remove_trait = dg_witch_stage_1
+		remove_character_modifier = dg_demon_patron
+		if = { limit = { has_variable = dg_has_secret } delete_variable = dg_has_secret }
+		add_piety = 100
+		add_prestige = -200
+	}
+
+	# Убить свидетелей — путь глубже в бездну
+	option = {
+		name = darkgrimoire.0099.c
+		add_stress = 40
+		add_dread = 25
+		add_piety = -150
+	}
+}

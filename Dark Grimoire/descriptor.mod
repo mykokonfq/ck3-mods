@@ -1,6 +1,8 @@
 version="1"
-tags={
-	"Total Conversion"
-}
 name="Dark Grimoire"
-supported_version="1.21.0"
+tags={
+	"Gameplay"
+	"Events"
+	"Characters"
+}
+supported_version="1.16.*"

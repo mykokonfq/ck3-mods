@@ -1,0 +1,82 @@
+# ============ DARK GRIMOIRE — Трейты ведовства (4 ступени) ============
+# Наследуются/получаются только через решения мода, генетика отключена.
+
+dg_witch_stage_1 = {
+	group = personality
+	categories = { learning intrigue }
+	genetic = no
+	opinion = { base = 0 }
+
+	chance = { add = 0 }
+
+	modifier = {
+		intrigue_skill_add = 2
+		learning_skill_add = 2
+		dread_gain_mult = 0.15
+	}
+
+	desc = "DG_WITCH_STAGE_1_DESC"
+}
+
+dg_witch_stage_2 = {
+	group = personality
+	categories = { learning intrigue }
+	genetic = no
+	opinion = { base = 0 }
+
+	chance = { add = 0 }
+
+	modifier = {
+		intrigue_skill_add = 4
+		learning_skill_add = 4
+		scheme_power_add = 3
+		dread_gain_mult = 0.25
+	}
+
+	desc = "DG_WITCH_STAGE_2_DESC"
+}
+
+dg_witch_stage_3 = {
+	group = personality
+	categories = { learning intrigue }
+	genetic = no
+	opinion = { base = 0 }
+
+	chance = { add = 0 }
+
+	modifier = {
+		intrigue_skill_add = 6
+		learning_skill_add = 6
+		scheme_power_add = 5
+		dread_gain_mult = 0.35
+		health_add = 0.25
+	}
+
+	desc = "DG_WITCH_STAGE_3_DESC"
+}
+
+dg_witch_stage_4 = {
+	group = personality
+	categories = { learning intrigue }
+	genetic = no
+	opinion = { base = 0 }
+
+	chance = { add = 0 }
+
+	modifier = {
+		intrigue_skill_add = 10
+		learning_skill_add = 10
+		stewardship_skill_add = 4
+		prowess_skill_add = 3
+		scheme_power_add = 8
+		dread_gain_mult = 0.5
+		health_add = 0.75
+	}
+
+	# На 4-й ступени появляется демон-покровитель
+	creation = {
+		add = 0
+	}
+
+	desc = "DG_WITCH_STAGE_4_DESC"
+}
