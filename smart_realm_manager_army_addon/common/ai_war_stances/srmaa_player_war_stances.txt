@@ -1,0 +1,79 @@
+﻿# 3.2.0 / CK3 1.20.1.2. Native strategy is the installation default.
+# An explicitly selected siege policy adds objectives for the player's war side.
+# It does not issue orders to individual stacks or control their supply.
+srmaa_parallel_siege_attacker = {
+    side = attacker
+    behaviour_attributes = { stronger = yes }
+    can_be_picked = { srmaa_siege_eligible_war_trigger = yes }
+    ai_will_do = { value = 1000 }
+    enemy_unit_priority = 100
+    objectives = {
+        wargoal_province = 500
+        # Restore native interception weight in home territory and at the goal.
+        enemy_unit_province = {
+            priority = 250
+            area = wargoal
+            area = primary_attacker
+        }
+        enemy_capital_province = 200
+        enemy_province = 150
+        # Keep distant enemy allies out of the first objective block.
+        capital_province = 50
+        province = 25
+        enemy_unit_province = { priority = 10 }
+    }
+    objectives = { defend_wargoal_province = 5 }
+}
+
+# Historical identifiers remain loadable but cannot be selected again.
+# Retired Smart Auto attacker stances.
+srmaa_smart_attacker_closing = { side = attacker behaviour_attributes = { stronger = yes weaker = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_smart_attacker_overmatched_muster = { side = attacker behaviour_attributes = { stronger = yes weaker = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_smart_attacker_overmatched_counterplay = { side = attacker behaviour_attributes = { stronger = yes weaker = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_smart_attacker_overmatched_crisis = { side = attacker behaviour_attributes = { stronger = yes weaker = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_smart_attacker_dominance = { side = attacker behaviour_attributes = { stronger = yes weaker = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_smart_attacker_stronger_guarded = { side = attacker behaviour_attributes = { stronger = yes weaker = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_smart_attacker_stronger = { side = attacker behaviour_attributes = { stronger = yes weaker = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_smart_attacker_stronger_recovery = { side = attacker behaviour_attributes = { stronger = yes weaker = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_smart_attacker_weaker = { side = attacker behaviour_attributes = { stronger = yes weaker = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_smart_attacker_weaker_emergency = { side = attacker behaviour_attributes = { stronger = yes weaker = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+
+# Retired Smart Auto defender stances.
+srmaa_smart_defender_closing = { side = defender behaviour_attributes = { stronger = yes weaker = yes desperate = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_smart_defender_overmatched = { side = defender behaviour_attributes = { stronger = yes weaker = yes desperate = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_smart_defender_dominance = { side = defender behaviour_attributes = { stronger = yes weaker = yes desperate = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_smart_defender_stronger_guarded = { side = defender behaviour_attributes = { stronger = yes weaker = yes desperate = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_smart_defender_stronger = { side = defender behaviour_attributes = { stronger = yes weaker = yes desperate = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_smart_defender_stronger_recovery = { side = defender behaviour_attributes = { stronger = yes weaker = yes desperate = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_smart_defender_weaker = { side = defender behaviour_attributes = { stronger = yes weaker = yes desperate = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_smart_defender_weaker_emergency = { side = defender behaviour_attributes = { stronger = yes weaker = yes desperate = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_smart_defender_desperate = { side = defender behaviour_attributes = { stronger = yes weaker = yes desperate = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+
+# Retired 2.x manual-profile keys.
+srmaa_aggressive_attacker_stronger = { side = attacker behaviour_attributes = { stronger = yes weaker = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_aggressive_attacker_weaker = { side = attacker behaviour_attributes = { stronger = yes weaker = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_aggressive_defender_stronger = { side = defender behaviour_attributes = { stronger = yes weaker = yes desperate = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_aggressive_defender_weaker = { side = defender behaviour_attributes = { stronger = yes weaker = yes desperate = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_aggressive_defender_desperate = { side = defender behaviour_attributes = { stronger = yes weaker = yes desperate = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_defensive_attacker_stronger = { side = attacker behaviour_attributes = { stronger = yes weaker = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_defensive_attacker_weaker = { side = attacker behaviour_attributes = { stronger = yes weaker = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_defensive_defender_stronger = { side = defender behaviour_attributes = { stronger = yes weaker = yes desperate = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_defensive_defender_weaker = { side = defender behaviour_attributes = { stronger = yes weaker = yes desperate = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_defensive_defender_desperate = { side = defender behaviour_attributes = { stronger = yes weaker = yes desperate = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_siege_attacker_stronger = { side = attacker behaviour_attributes = { stronger = yes weaker = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_siege_attacker_weaker = { side = attacker behaviour_attributes = { stronger = yes weaker = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_siege_defender_stronger = { side = defender behaviour_attributes = { stronger = yes weaker = yes desperate = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_siege_defender_weaker = { side = defender behaviour_attributes = { stronger = yes weaker = yes desperate = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_siege_defender_desperate = { side = defender behaviour_attributes = { stronger = yes weaker = yes desperate = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+
+# Retired 1.x keys.
+srmaa_adaptive_attacker_stronger = { side = attacker behaviour_attributes = { stronger = yes weaker = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_adaptive_attacker_weaker = { side = attacker behaviour_attributes = { stronger = yes weaker = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_adaptive_defender_stronger = { side = defender behaviour_attributes = { stronger = yes weaker = yes desperate = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_adaptive_defender_weaker = { side = defender behaviour_attributes = { stronger = yes weaker = yes desperate = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_aggressive_attacker = { side = attacker behaviour_attributes = { stronger = yes weaker = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_aggressive_defender = { side = defender behaviour_attributes = { stronger = yes weaker = yes desperate = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_defensive_attacker = { side = attacker behaviour_attributes = { stronger = yes weaker = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_defensive_defender = { side = defender behaviour_attributes = { stronger = yes weaker = yes desperate = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_siege_attacker = { side = attacker behaviour_attributes = { stronger = yes weaker = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }
+srmaa_siege_defender = { side = defender behaviour_attributes = { stronger = yes weaker = yes desperate = yes } can_be_picked = { always = no } ai_will_do = { value = 1 } enemy_unit_priority = 1 objectives = { province = 1 } }

@@ -1,0 +1,431 @@
+﻿witch_focus = {
+	lifestyle = magic2_lifestyle
+	#icon=witch_focus
+	is_valid = {
+		OR = {
+			has_trait = witch
+			any_secret = { type = secret_witch }
+		}
+		NOT = { has_perk = true_witch_perk }
+	 }
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 
+					NOT={
+						OR = {
+							has_trait = witch
+							any_secret = { type = secret_witch }
+						}
+					}
+				 }
+				desc = REQUIRMENTS_MAGIC1
+				
+			}
+
+			triggered_desc = {
+				trigger = { 
+					
+						OR = {
+							has_trait = witch
+							any_secret = { type = secret_witch }
+						}
+					
+				 }
+				 desc = magic_witch_focus_desc
+				
+			}
+		}
+		
+		
+		desc = line_break
+	}
+	
+	modifier = {
+		learning = 1
+		intrigue = 2
+		#monthly_magic2_lifestyle_xp_gain_mult = 0.5
+	}
+
+	auto_selection_weight = {
+		value = 0
+		if = {
+			limit = {
+				OR = {
+					has_trait = witch
+					any_secret = { type = secret_witch }
+				}
+			}
+			add = 500
+		}
+		if = {
+			limit = {
+				exists = dynasty
+				dynasty = {
+					has_dynasty_perk = witchcraft_legacy_1
+				}
+			}
+			add = 500
+		}
+		if = {
+			limit = {
+				culture = {
+					has_cultural_tradition = coven_rule_tradition
+				}
+			}
+			add = 1000
+		}
+		if = {
+			limit = {
+				culture = {
+					has_cultural_tradition = mage_rulership_tradition
+				}
+				can_unlock_arcange_focus_trigger = no
+			}
+			add = 2000
+		}
+		if = {
+			limit = {
+				has_trait = source2
+			}
+			add = 1000
+		}
+		if = {
+			limit = {
+				exists = house
+				house = {
+					has_house_modifier = witch_coven
+				}
+			}
+			add = 1000
+		}
+		if = {
+			limit = {
+				has_trait = archmage
+			}
+			add = 1000
+		}
+		if = {
+			limit = {
+				has_trait = archmage
+				NOT = {
+					any_character_artifact = {
+						has_variable = magic1
+					}
+				}
+			}
+			add = 1000
+		}
+		if = {
+			limit = {
+				has_trait = zealous
+			}
+			multiply = 0
+		}
+		if = {
+			limit = {
+				is_a_demon_trigger = yes
+				NOT = {
+					has_character_modifier = whisperer_modifier
+				}
+			}
+			multiply = 0
+		}
+		if = {
+			limit = {
+				has_character_flag = special_magic_character
+			}
+			multiply = 0
+		}
+		if = {
+			limit = {
+				has_trait = true_witch
+			}
+			multiply = 0
+		}
+		if = {
+			limit = {
+				is_witch_huter = yes
+			}
+			multiply = 0
+		}
+		if = {
+			limit = {
+				is_true_mage = yes
+			}
+			multiply = 0.25
+		}
+		if = {
+			limit = {
+				has_game_rule = min_num_of_mages
+			}
+			multiply = 0.1
+		}
+		if = {
+			limit = {
+				has_game_rule = low_num_of_mages
+			}
+			multiply = 0.2
+		}
+	}
+
+	#focus_id = 31
+}
+
+magic_focus = {
+	lifestyle = magic2_lifestyle
+	#icon=magic_focus
+	is_valid = {
+		NOT = {
+			has_perk = mage_p4_perk
+		}
+		can_unlock_arcange_focus_trigger = yes
+	 }
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { 
+					NOT={
+						AND={
+							OR = {
+								has_trait = witch
+								has_trait = true_witch
+								any_secret = { type = secret_witch }
+							}
+							OR = {
+								any_character_artifact = { has_variable = magic1 }
+								any_character_artifact = { has_variable = magic_ring }
+								any_character_artifact = { has_variable = singularity2 }
+								has_trait = source
+								#has_trait = source2
+								#has_trait = source3
+								#has_trait = source4
+								has_perk = magical_experiments_p1_perk
+								has_character_flag = arcane_unlocked_flag
+								has_power_place_trigger = yes
+							}
+						}
+					}
+				 }
+				desc = REQUIRMENTS_MAGIC2
+				#desc = line_break
+			}
+
+			triggered_desc = {
+				trigger = { 
+					
+						AND={
+							OR = {
+								has_trait = witch
+								has_trait = true_witch
+								any_secret = { type = secret_witch }
+								}
+							OR = {
+								any_character_artifact = { has_variable = magic1 }
+								any_character_artifact = { has_variable = magic_ring }
+								any_character_artifact = { has_variable = singularity2 }
+								has_trait = source
+								#has_trait = source2
+								#has_trait = source3
+								#has_trait = source4
+								has_perk = magical_experiments_p1_perk
+								has_character_flag = arcane_unlocked_flag
+								has_power_place_trigger = yes
+							}
+						}
+					
+				 }
+				desc = magic_magic_focus_desc
+				#desc = line_break
+			}
+		}
+		
+		desc = line_break
+	}
+	
+	modifier = {
+		learning = 2
+		intrigue = 1
+		#monthly_magic2_lifestyle_xp_gain_mult = -0.1
+	}
+
+	auto_selection_weight = {
+		value = 0
+		if = {
+			limit = {
+				AND={
+					OR = {
+						has_trait = witch
+						any_secret = { type = secret_witch }
+					}
+					OR = {
+						any_character_artifact = { has_variable = magic1 }
+						any_character_artifact = { has_variable = magic_ring }
+						any_character_artifact = { has_variable = singularity2 }
+						has_trait = source
+						#has_trait = source3
+						#has_trait = source4
+						has_perk = magical_experiments_p1_perk
+						has_character_flag = arcane_unlocked_flag
+						has_power_place_trigger = yes
+						has_character_modifier = research_cooperation
+					}
+				}
+			}
+			add = 6000
+		}
+		if = {
+			limit = {
+				OR = {
+					has_trait = true_witch
+					is_the_choosen_one_trigger = yes
+				}
+			}
+			add = 14000
+		}
+		if = {
+			limit = {
+				culture = {
+					has_cultural_tradition = mage_rulership_tradition
+				}
+			}
+			multiply = 2
+		}
+		if = {
+			limit = {
+				has_trait = zealous
+			}
+			multiply = 0
+		}
+		if = {
+			limit = {
+				is_a_demon_trigger = yes
+				NOT = {
+					has_character_modifier = whisperer_modifier
+				}
+			}
+			multiply = 0
+		}
+		if = {
+			limit = {
+				has_character_flag = special_magic_character
+			}
+			multiply = 0
+		}
+		if = {
+			limit = {
+				has_trait = archmage
+			}
+			multiply = 0
+		}
+		if = {
+			limit = {
+				is_witch_huter = yes
+			}
+			multiply = 0
+		}
+		if = {
+			limit = {
+				has_trait = yaga
+			}
+			multiply = 0
+		}
+		if = {
+			limit = {
+				has_game_rule = min_num_of_mages
+			}
+			multiply = 0
+		}
+		if = {
+			limit = {
+				has_game_rule = low_num_of_mages
+			}
+			multiply = 0.1
+		}
+	}
+
+	#focus_id = 32
+}
+
+manipulation_focus = {
+	lifestyle = demon_lifestyle
+	#icon=witch_focus
+	
+	desc = manipulation_focus_desc
+	is_valid = {
+		has_access_to_demon_lifestyle_trigger = yes
+	}
+	modifier = {
+		intrigue = 6
+		diplomacy = 2
+		stress_gain_mult = 0.3
+	}
+
+	auto_selection_weight = {
+		value = 20000
+		if = {
+			limit = {
+				OR = {
+					has_trait = deceitful
+					has_trait = arbitrary
+					has_trait = calm
+					has_trait = patient
+				}
+			}
+			multiply = 4
+		}
+		if = {
+			limit = {
+				OR = {
+					has_trait = sadistic
+					has_trait = wrathful
+					has_trait = irritable
+					has_trait = impatient
+				}
+			}
+			multiply = 0.5
+		}
+	}
+
+}
+destruction_focus = {
+	lifestyle = demon_lifestyle
+	#icon=witch_focus
+	
+	desc = destruction_focus_desc
+	
+	modifier = {
+		prowess = 6
+		martial = 2
+		stress_gain_mult = 0.3
+	}
+
+	auto_selection_weight = {
+		value = 20000
+		if = {
+			limit = {
+				OR = {
+					has_trait = sadistic
+					has_trait = wrathful
+					has_trait = irritable
+					has_trait = impatient
+				}
+			}
+			multiply = 4
+		}
+		if = {
+			limit = {
+				OR = {
+					has_trait = deceitful
+					has_trait = arbitrary
+					has_trait = calm
+					has_trait = patient
+				}
+			}
+			multiply = 0.5
+		}
+	}
+	is_valid = {
+		has_access_to_demon_lifestyle_trigger = yes
+	}
+}

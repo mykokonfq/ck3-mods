@@ -1,0 +1,182 @@
+﻿# Overrides of the vanilla witchcraft doctrines (20_doctrines.txt) plus the new "worshipped" doctrine.
+# 1.20 format: each doctrine names its group (doctrine_group_type) and index; piety_cost root scope is a Rite.
+# Opinion effects between faiths use special_parameters.parameter_opinion_override: the key is a doctrine
+# parameter that the OTHER faith has, the value is the opinion this faith's characters get of them.
+
+doctrine_witchcraft_crime = {
+	doctrine_group_type = doctrine_witchcraft
+	index = 0
+	divergence = 0
+
+	piety_cost = {
+		value = faith_doctrine_cost_low
+		if = {
+			limit = { rite_has_doctrine = doctrine_witchcraft_crime }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_witchcraft_accepted }
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_witchcraft_virtuous }
+			multiply = faith_changed_doctrine_cost_mult_three_step
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_witchcraft_worshipped }
+			multiply = faith_changed_doctrine_cost_mult_four_step
+		}
+	}
+
+	can_pick = {
+		custom_description = {
+			text = incompatible_tenet_natural_primitivism_trigger
+			NOT = { tenet:tenet_natural_primitivism = { is_in_list = selected_doctrines } }
+		}
+	}
+
+	parameters = {
+		witchcraft_illegal
+		#witchcraft_rejecting_faiths
+	}
+
+	traits = {
+		sins = {
+			witch = { weight = 80 scale = 2 }
+		}
+	}
+}
+
+doctrine_witchcraft_shunned = {
+	doctrine_group_type = doctrine_witchcraft
+	index = 1
+	divergence = 5
+
+	piety_cost = {
+		value = faith_doctrine_cost_low
+		if = {
+			limit = { rite_has_doctrine = doctrine_witchcraft_shunned }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_witchcraft_virtuous }
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_witchcraft_worshipped }
+			multiply = faith_changed_doctrine_cost_mult_three_step
+		}
+	}
+
+	parameters = {
+		witchcraft_shunned
+		#witchcraft_rejecting_faiths
+	}
+}
+
+doctrine_witchcraft_accepted = {
+	doctrine_group_type = doctrine_witchcraft
+	index = 2
+	divergence = 15
+
+	piety_cost = {
+		value = faith_doctrine_cost_low
+		if = {
+			limit = { rite_has_doctrine = doctrine_witchcraft_accepted }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_witchcraft_crime }
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_witchcraft_worshipped }
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+	}
+
+	parameters = {
+		witchcraft_accepted
+	}
+}
+
+doctrine_witchcraft_virtuous = {
+	doctrine_group_type = doctrine_witchcraft
+	index = 3
+	divergence = 20
+
+	piety_cost = {
+		value = faith_tenet_cost_massive
+		if = {
+			limit = { rite_has_doctrine = doctrine_witchcraft_virtuous }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_witchcraft_shunned }
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_witchcraft_crime }
+			multiply = faith_changed_doctrine_cost_mult_three_step
+		}
+	}
+
+	traits = {
+		virtues = {
+			witch = { weight = 100 scale = 2 }
+		}
+	}
+
+	parameters = {
+		witchcraft_accepted
+	}
+}
+
+doctrine_witchcraft_worshipped = {
+	doctrine_group_type = doctrine_witchcraft
+	index = 4
+	divergence = 25
+
+	piety_cost = {
+		value = {
+			add = faith_tenet_cost_massive
+			add = faith_tenet_cost_low
+		}
+		if = {
+			limit = { rite_has_doctrine = doctrine_witchcraft_worshipped }
+			multiply = faith_unchanged_doctrine_cost_mult
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_witchcraft_accepted }
+			multiply = faith_changed_doctrine_cost_mult_two_step
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_witchcraft_shunned }
+			multiply = faith_changed_doctrine_cost_mult_three_step
+		}
+		else_if = {
+			limit = { rite_has_doctrine = doctrine_witchcraft_crime }
+			multiply = faith_changed_doctrine_cost_mult_four_step
+		}
+	}
+
+	traits = {
+		virtues = {
+			witch = { weight = 100 scale = 2 }
+		}
+	}
+
+	parameters = {
+		witchcraft_accepted
+		piety_from_witch_coven_active
+		shorten_witch_coven_cooldown_active
+		#witchcraft_worshipped_faiths
+	}
+
+	special_parameters = {
+		parameter_opinion_override = {
+			witchcraft_worshipped_faiths = 10
+			#witchcraft_rejecting_faiths = 10
+		}
+	}
+}

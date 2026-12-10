@@ -1,0 +1,35 @@
+﻿# Character scope. No AI-wide polling or global overrides.
+srmaa_is_human_player_trigger = { is_ai = no }
+
+# WAR scope, shared by the stance and the panel's eligibility indicator.
+# This is eligibility, NOT confirmation that the coordinator selected a stance.
+srmaa_siege_eligible_war_trigger = {
+    # Reject unconfigured and NPC leaders before summing participant strength.
+    primary_attacker = {
+        srmaa_is_human_player_trigger = yes
+        has_variable = srmaa_siege_support
+        is_landed = yes
+        is_in_debt = no
+        exists = capital_province
+        capital_province = { is_occupied = no }
+        NOT = { any_character_war = { count >= 2 exists = this } }
+    }
+    war_days >= 60
+    attacker_war_score >= 10
+    attacker_war_score < 100
+    NOR = {
+        using_cb = undirected_great_holy_war
+        using_cb = directed_great_holy_war
+    }
+    # A stance applies to a WAR SIDE, including its allied AI armies.
+    # Avoid changing a side shared with another human, or a human opponent's war.
+    NOT = {
+        any_war_participant = {
+            is_ai = no
+            this != prev.primary_attacker
+        }
+    }
+    war_attacker_total_current_strength_value > 0
+    war_attacker_total_current_strength_halved_value >= war_defender_total_current_strength_value
+    srmaa_attacker_own_siege_strength_value >= war_defender_total_current_strength_value
+}

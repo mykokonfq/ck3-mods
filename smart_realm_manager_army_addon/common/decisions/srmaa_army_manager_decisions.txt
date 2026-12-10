@@ -1,0 +1,26 @@
+﻿srmaa_open_army_manager_decision = {
+	decision_group_type = realm
+	sort_order = 940
+
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_siege_warfare.dds"
+	}
+
+	desc = srmaa_open_army_manager_decision_desc
+	selection_tooltip = srmaa_open_army_manager_decision_tooltip
+
+	is_shown = {
+		srmaa_is_human_player_trigger = yes
+	}
+
+	is_valid_showing_failures_only = {
+		srmaa_is_human_player_trigger = yes
+	}
+
+	effect = {
+		set_variable = { name = srmaa_ui_open value = yes }
+	}
+
+	ai_check_interval = 0
+	ai_will_do = { base = 0 }
+}

@@ -1,0 +1,1 @@
+﻿gui/srmaa_army_manager.gui = srmaa_army_manager_window

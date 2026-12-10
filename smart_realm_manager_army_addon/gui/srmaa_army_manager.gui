@@ -1,0 +1,214 @@
+﻿window = {
+    name = "srmaa_army_manager_window"
+    parentanchor = center
+    size = { 840 700 }
+    layer = top
+    movable = yes
+    visible = "[GetPlayer.MakeScope.Var('srmaa_ui_open').IsSet]"
+    using = Window_Background
+    using = Window_Decoration
+    text_single = {
+        position = { 28 20 }
+        size = { 784 28 }
+        text = "SRMAA_WINDOW_TITLE"
+        align = center
+        default_format = "#high;bold"
+    }
+    button_close = {
+        position = { 786 16 }
+        shortcut = "close_window"
+        tooltip = "CLOSE_TOOLTIP"
+        onclick = "[GetScriptedGui('srmaa_window_controller').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+    }
+    text_single = {
+        position = { 28 60 }
+        size = { 784 28 }
+        text = "SRMAA_WINDOW_SUBTITLE"
+        align = center
+        default_format = "#low"
+    }
+    text_single = {
+        position = { 28 104 }
+        size = { 784 28 }
+        text = "SRMAA_AUTOMATION_STATUS_ON"
+        align = center
+        visible = "[GetPlayer.HasCompanionAI]"
+        default_format = "#positive_value;bold"
+    }
+    text_single = {
+        position = { 28 104 }
+        size = { 784 28 }
+        text = "SRMAA_AUTOMATION_STATUS_OFF"
+        align = center
+        visible = "[Not(GetPlayer.HasCompanionAI)]"
+        default_format = "#negative_value;bold"
+    }
+    text_single = {
+        position = { 28 140 }
+        size = { 784 28 }
+        text = "SRMAA_COMMANDER_STATUS_ON"
+        align = center
+        visible = "[And(GetPlayer.HasCompanionAI, GetPlayer.HasActiveCompanionAISetting('assign_commanders'))]"
+    }
+    text_single = {
+        position = { 28 140 }
+        size = { 784 28 }
+        text = "SRMAA_COMMANDER_STATUS_OFF"
+        align = center
+        visible = "[And(GetPlayer.HasCompanionAI, Not(GetPlayer.HasActiveCompanionAISetting('assign_commanders')))]"
+    }
+    text_single = {
+        position = { 28 140 }
+        size = { 784 28 }
+        text = "SRMAA_COMMANDER_STATUS_INACTIVE"
+        align = center
+        visible = "[Not(GetPlayer.HasCompanionAI)]"
+        default_format = "#low"
+    }
+    text_single = {
+        position = { 28 172 }
+        size = { 784 28 }
+        text = "SRMAA_RAISE_ON"
+        align = center
+        visible = "[And(GetPlayer.HasCompanionAI, GetPlayer.HasActiveCompanionAISetting('raise_armies'))]"
+        default_format = "#low"
+    }
+    text_single = {
+        position = { 28 172 }
+        size = { 784 28 }
+        text = "SRMAA_RAISE_OFF"
+        align = center
+        visible = "[And(GetPlayer.HasCompanionAI, Not(GetPlayer.HasActiveCompanionAISetting('raise_armies')))]"
+        default_format = "#low"
+    }
+    button_primary = {
+        position = { 28 212 }
+        size = { 382 42 }
+        text = "SRMAA_ENABLE_AUTOMATION"
+        enabled = "[Not(GetPlayer.HasCompanionAI)]"
+        onclick = "[PostCommand(GetToggleCompanionAICommand)]"
+        tooltip = "SRMAA_ENABLE_AUTOMATION_TT"
+        using = tooltip_se
+    }
+    button_standard = {
+        position = { 430 212 }
+        size = { 382 42 }
+        text = "SRMAA_DISABLE_AUTOMATION"
+        visible = "[GetPlayer.HasCompanionAI]"
+        onclick = "[GetScriptedGui('srmaa_use_native_strategy').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+        onclick = "[PostCommand(GetToggleCompanionAICommand)]"
+        tooltip = "SRMAA_DISABLE_AUTOMATION_TT"
+        using = tooltip_se
+    }
+    button_standard = {
+        position = { 430 212 }
+        size = { 382 42 }
+        text = "SRMAA_DISABLE_AUTOMATION"
+        enabled = "[GetPlayer.MakeScope.Var('srmaa_siege_support').IsSet]"
+        visible = "[Not(GetPlayer.HasCompanionAI)]"
+        onclick = "[GetScriptedGui('srmaa_use_native_strategy').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+        tooltip = "SRMAA_DISABLE_AUTOMATION_TT"
+        using = tooltip_se
+    }
+    text_single = {
+        position = { 28 270 }
+        size = { 784 28 }
+        text = "SRMAA_MODE_HEADING"
+        align = center
+        default_format = "#high;bold"
+    }
+    button_standard = {
+        position = { 28 306 }
+        size = { 382 42 }
+        text = "SRMAA_NATIVE"
+        down = "[Not(GetPlayer.MakeScope.Var('srmaa_siege_support').IsSet)]"
+        onclick = "[GetScriptedGui('srmaa_use_native_strategy').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+        tooltip = "SRMAA_NATIVE_TT"
+        using = tooltip_se
+    }
+    button_standard = {
+        position = { 430 306 }
+        size = { 382 42 }
+        text = "SRMAA_SIEGE"
+        enabled = "[GetPlayer.HasCompanionAI]"
+        down = "[GetPlayer.MakeScope.Var('srmaa_siege_support').IsSet]"
+        onclick = "[GetScriptedGui('srmaa_use_siege_strategy').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+        tooltip = "SRMAA_SIEGE_TT"
+        using = tooltip_se
+    }
+    text_multi = {
+        position = { 28 365 }
+        size = { 784 76 }
+        text = "SRMAA_NATIVE_DESC"
+        align = center
+        autoresize = no
+        visible = "[Not(GetPlayer.MakeScope.Var('srmaa_siege_support').IsSet)]"
+    }
+    text_multi = {
+        position = { 28 365 }
+        size = { 784 76 }
+        text = "SRMAA_SIEGE_DESC"
+        align = center
+        autoresize = no
+        visible = "[GetPlayer.MakeScope.Var('srmaa_siege_support').IsSet]"
+    }
+    text_multi = {
+        position = { 28 458 }
+        size = { 784 62 }
+        text = "SRMAA_ELIGIBLE"
+        align = center
+        autoresize = no
+        visible = "[And(GetPlayer.HasCompanionAI, And(GetPlayer.MakeScope.Var('srmaa_siege_support').IsSet, GetScriptedGui('srmaa_siege_available').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)))]"
+        default_format = "#positive_value"
+    }
+    text_multi = {
+        position = { 28 458 }
+        size = { 784 62 }
+        text = "SRMAA_WAITING"
+        align = center
+        autoresize = no
+        visible = "[And(GetPlayer.HasCompanionAI, And(GetPlayer.MakeScope.Var('srmaa_siege_support').IsSet, Not(GetScriptedGui('srmaa_siege_available').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End))))]"
+        default_format = "#low"
+    }
+    text_multi = {
+        position = { 28 458 }
+        size = { 784 62 }
+        text = "SRMAA_POLICY_OFFLINE"
+        align = center
+        autoresize = no
+        visible = "[And(Not(GetPlayer.HasCompanionAI), GetPlayer.MakeScope.Var('srmaa_siege_support').IsSet)]"
+        default_format = "#warning"
+    }
+    text_multi = {
+        position = { 28 458 }
+        size = { 784 62 }
+        text = "SRMAA_NATIVE_STATUS"
+        align = center
+        autoresize = no
+        visible = "[Not(GetPlayer.MakeScope.Var('srmaa_siege_support').IsSet)]"
+        default_format = "#low"
+    }
+    button_standard = {
+        position = { 28 540 }
+        size = { 784 42 }
+        text = "SRMAA_MILITARY"
+        onclick = "[GetScriptedGui('srmaa_window_controller').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+        onclick = "[ToggleGameViewData('military', GetPlayer.GetID)]"
+        tooltip = "SRMAA_MILITARY_TT"
+        using = tooltip_se
+    }
+    text_multi = {
+        position = { 28 596 }
+        size = { 784 48 }
+        text = "SRMAA_ENGINE_NOTE"
+        align = center
+        autoresize = no
+        default_format = "#low"
+    }
+    button_standard = {
+        position = { 28 648 }
+        size = { 784 42 }
+        text = "SRMAA_CLOSE"
+        onclick = "[GetScriptedGui('srmaa_window_controller').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+    }
+}

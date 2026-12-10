@@ -1,0 +1,205 @@
+﻿# Court Alchemist Tasks
+
+# Task 1: Focus on Potions
+alchemist_task_focus_potions = {
+	court_position_types = { 
+		court_alchemist_court_position
+	}
+	cost = {
+		round = no
+		gold = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = no
+					}
+				}
+				add = {
+					value = monthly_court_position_task_cost
+					multiply = 2
+					desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
+					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+				}
+			}
+		}
+		treasury = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = yes
+					}
+				}
+				add = {
+					value = monthly_court_position_task_cost
+					multiply = 2
+					desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
+					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+				}
+			}
+		}
+	}
+
+	employee_modifier = {
+		monthly_prestige = minor_court_position_task_prestige_salary
+	}
+
+	scaling_employer_modifiers = {
+		terrible = {
+			negate_prowess_penalty_add = 1
+			negate_fertility_penalty_add = 0.01
+		}
+		poor = {
+			negate_prowess_penalty_add = 2
+			negate_fertility_penalty_add = 0.03
+		}
+		average = {
+			negate_prowess_penalty_add = 3
+			negate_fertility_penalty_add = 0.05
+		}
+		good = {
+			negate_prowess_penalty_add = 4
+			negate_fertility_penalty_add = 0.07
+		}
+		excellent = {
+			negate_prowess_penalty_add = 5
+			negate_fertility_penalty_add = 0.1
+		}
+	}
+
+	ai_will_do = {
+		value = 30
+	}
+}
+
+# Task 2: Focus on poisons
+alchemist_task_focus_poisons = {
+	court_position_types = { 
+		court_alchemist_court_position
+	}
+	cost = {
+		round = no
+		gold = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = no
+					}
+				}
+				add = {
+					value = monthly_court_position_task_cost
+					desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
+					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+				}
+			}
+		}
+		treasury = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = yes
+					}
+				}
+				add = {
+					value = monthly_court_position_task_cost
+					desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
+					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+				}
+			}
+		}
+	}
+	employee_modifier = {
+		monthly_prestige = minor_court_position_task_prestige_salary
+	}
+	
+	scaling_employer_modifiers = {
+		terrible = { hostile_scheme_phase_duration_add = -2 }
+		poor = { hostile_scheme_phase_duration_add = -4 }
+		average = { hostile_scheme_phase_duration_add = -6 }
+		good = { hostile_scheme_phase_duration_add = -8 }
+		excellent = { hostile_scheme_phase_duration_add = -10 }
+	}
+
+	ai_will_do = {
+		value = {
+			add = ai_honor
+			multiply = -1
+		}
+		if = {
+			limit = {
+				any_scheme = {
+					is_hostile = yes
+				}
+			}
+			add = 50
+		}
+	}
+}
+
+# GÖREV 3: Life Essence Experiments
+alchemist_task_life_essence = {
+	court_position_types = {
+		court_alchemist_court_position
+	}
+	cost = {
+		round = no
+		gold = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = no
+					}
+				}
+				add = {
+					value = monthly_court_position_task_cost
+					multiply = 3
+					desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
+					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+				}
+			}
+		}
+		treasury = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = yes
+					}
+				}
+				add = {
+					value = monthly_court_position_task_cost
+					multiply = 3
+					desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
+					format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+				}
+			}
+		}
+		prestige = {
+			add = {
+				value = monthly_court_position_task_cost
+				multiply = 1.5
+				desc = COURT_POSITION_TASK_COST_BREAKDOWN_BASE
+				format = "BASE_VALUE_FORMAT_DECIMALS_PLUS_NEGATIVE"
+			}
+		}
+	}
+	employee_modifier = {
+		monthly_prestige = minor_court_position_task_prestige_salary
+	}
+
+	scaling_employer_modifiers = {
+		terrible = { monthly_learning_lifestyle_xp_gain_mult = 0.01 }
+		poor = { monthly_learning_lifestyle_xp_gain_mult = 0.03 }
+		average = { monthly_learning_lifestyle_xp_gain_mult = 0.05 }
+		good = { monthly_learning_lifestyle_xp_gain_mult = 0.07 }
+		excellent = { monthly_learning_lifestyle_xp_gain_mult = 0.1 }
+	}
+
+	ai_will_do = {
+		value = 30
+	}
+}
