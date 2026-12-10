@@ -1,0 +1,39 @@
+﻿
+magic2_lifestyle = {
+
+	is_highlighted = {
+		OR = {
+			has_trait = witch
+			any_secret = { type = secret_witch }
+		}
+	}
+	is_valid = {
+		OR = {
+			has_trait = witch
+			any_secret = { type = secret_witch }
+		}
+	}
+	
+	xp_per_level = 1000
+	base_xp_gain = 25
+}
+
+demon_lifestyle = {
+	is_highlighted = {
+		#always = yes
+		OR = {
+			has_trait = demon2
+			has_trait = demon1
+		}
+	}
+	is_valid = {
+		#always = yes
+		OR = {
+			has_trait = demon2
+			has_trait = demon1
+		}
+	}
+	
+	xp_per_level = 1000
+	base_xp_gain = 25
+}

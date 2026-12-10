@@ -1,0 +1,13 @@
+﻿### Witch Brew Opinion Modifiers - Improved Witchcraft Mod
+
+# The helper's opinion of the host after a brew went wrong on their watch
+witch_brew_failed_opinion = {
+	opinion = -20
+	years = 5
+}
+
+# The victim's opinion of the hexer after learning who was behind a hex
+witch_hexed_me_opinion = {
+	opinion = -40
+	years = 20
+}

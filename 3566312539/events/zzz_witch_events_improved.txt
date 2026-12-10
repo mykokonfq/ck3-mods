@@ -1,0 +1,1417 @@
+﻿namespace = witchimproved
+
+###################
+# SEEK BLESSING INTENT
+###################
+# witch.3014 (after) -> witchimproved.1001
+# Any attendee with blessing_intent goes through this, host or guest. Guests' boons last half as long as the host's.
+
+# Seek Blessing - learn from the most skilled people in the circle
+# Saved scopes (all optional, see witch_blessing_prepare_effect): blessing_teacher_1..3, blessing_skill_1..3,
+# health_expert, sex_partner, blessing_right_portrait
+witchimproved.1001 = {
+	type = activity_event
+	title = witchimproved.1001.t
+	desc = witchimproved.1001.desc
+	theme = witchcraft
+	override_background = {
+		reference = bp1_bonfire
+	}
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	right_portrait = {
+		trigger = { exists = scope:blessing_right_portrait }
+		character = scope:blessing_right_portrait
+	}
+	lower_left_portrait = {
+		trigger = { exists = scope:blessing_teacher_1 }
+		character = scope:blessing_teacher_1
+	}
+	lower_center_portrait = {
+		trigger = { exists = scope:blessing_teacher_2 }
+		character = scope:blessing_teacher_2
+	}
+	lower_right_portrait = {
+		trigger = { exists = scope:blessing_teacher_3 }
+		character = scope:blessing_teacher_3
+	}
+
+	immediate = {
+		witch_blessing_prepare_effect = yes
+	}
+
+	# Teacher 1
+	option = {
+		trigger = {
+			exists = scope:blessing_teacher_1
+			trigger_if = {
+				limit = { exists = scope:health_expert }
+				NOT = { scope:blessing_teacher_1 = scope:health_expert }
+			}
+			trigger_if = {
+				limit = { exists = scope:sex_partner }
+				NOT = { scope:blessing_teacher_1 = scope:sex_partner }
+			}
+		}
+		name = {
+			text = {
+				desc = witchimproved.1001.teacher_1
+				first_valid = {
+					triggered_desc = {
+						trigger = { scope:blessing_skill_1 = flag:diplomacy }
+						desc = witch.3014.b.diplomacy
+					}
+					triggered_desc = {
+						trigger = { scope:blessing_skill_1 = flag:martial }
+						desc = witch.3014.b.martial
+					}
+					triggered_desc = {
+						trigger = { scope:blessing_skill_1 = flag:stewardship }
+						desc = witch.3014.b.stewardship
+					}
+					triggered_desc = {
+						trigger = { scope:blessing_skill_1 = flag:intrigue }
+						desc = witch.3014.b.intrigue
+					}
+					triggered_desc = {
+						trigger = { scope:blessing_skill_1 = flag:learning }
+						desc = witch.3014.b.learning
+					}
+				}
+			}
+		}
+		highlight_portrait = scope:blessing_teacher_1
+
+		# How much of it sticks decides how long the boon lasts
+		duel = {
+			skill = learning
+			value = witch_blessing_difficulty_value
+			25 = {
+				desc = witchimproved.1001.great.t
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 5
+				}
+				# A better teacher makes the lesson last
+				modifier = {
+					add = 15
+					scope:blessing_teacher_1 = { witch_blessing_skilled_teacher_trigger = yes }
+				}
+				modifier = {
+					add = 15
+					scope:blessing_teacher_1 = { witch_blessing_master_teacher_trigger = yes }
+				}
+				min = 5
+
+				witch_blessing_teacher_boon_effect = { SKILL = scope:blessing_skill_1 TEACHER = scope:blessing_teacher_1 HOST_MONTHS = 24 GUEST_MONTHS = 12 TITLE = witchimproved.1001.great.t }
+			}
+			50 = {
+				desc = witchimproved.1001.normal.t
+
+				witch_blessing_teacher_boon_effect = { SKILL = scope:blessing_skill_1 TEACHER = scope:blessing_teacher_1 HOST_MONTHS = 12 GUEST_MONTHS = 6 TITLE = witchimproved.1001.normal.t }
+			}
+			25 = {
+				desc = witchimproved.1001.poor.t
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -5
+				}
+				min = 5
+
+				witch_blessing_teacher_boon_effect = { SKILL = scope:blessing_skill_1 TEACHER = scope:blessing_teacher_1 HOST_MONTHS = 6 GUEST_MONTHS = 3 TITLE = witchimproved.1001.poor.t }
+			}
+		}
+
+		stress_and_fulfillment_impact = {
+			lazy = minor_stress_impact_gain
+		}
+
+		ai_chance = {
+			base = 20
+			# Learn what you are working on, and how to fight when at war
+			modifier = {
+				add = 20
+				OR = {
+					AND = {
+						scope:blessing_skill_1 = flag:diplomacy
+						has_lifestyle = diplomacy_lifestyle
+					}
+					AND = {
+						scope:blessing_skill_1 = flag:martial
+						has_lifestyle = martial_lifestyle
+					}
+					AND = {
+						scope:blessing_skill_1 = flag:stewardship
+						has_lifestyle = stewardship_lifestyle
+					}
+					AND = {
+						scope:blessing_skill_1 = flag:intrigue
+						has_lifestyle = intrigue_lifestyle
+					}
+					AND = {
+						scope:blessing_skill_1 = flag:learning
+						has_lifestyle = learning_lifestyle
+					}
+				}
+			}
+			modifier = {
+				add = 30
+				scope:blessing_skill_1 = flag:martial
+				is_at_war = yes
+			}
+		}
+	}
+
+	# Teacher 2
+	option = {
+		trigger = {
+			exists = scope:blessing_teacher_2
+			NOT = { scope:blessing_teacher_2 = scope:blessing_teacher_1 }
+			trigger_if = {
+				limit = { exists = scope:health_expert }
+				NOT = { scope:blessing_teacher_2 = scope:health_expert }
+			}
+			trigger_if = {
+				limit = { exists = scope:sex_partner }
+				NOT = { scope:blessing_teacher_2 = scope:sex_partner }
+			}
+		}
+		name = {
+			text = {
+				desc = witchimproved.1001.teacher_2
+				first_valid = {
+					triggered_desc = {
+						trigger = { scope:blessing_skill_2 = flag:diplomacy }
+						desc = witch.3014.b.diplomacy
+					}
+					triggered_desc = {
+						trigger = { scope:blessing_skill_2 = flag:martial }
+						desc = witch.3014.b.martial
+					}
+					triggered_desc = {
+						trigger = { scope:blessing_skill_2 = flag:stewardship }
+						desc = witch.3014.b.stewardship
+					}
+					triggered_desc = {
+						trigger = { scope:blessing_skill_2 = flag:intrigue }
+						desc = witch.3014.b.intrigue
+					}
+					triggered_desc = {
+						trigger = { scope:blessing_skill_2 = flag:learning }
+						desc = witch.3014.b.learning
+					}
+				}
+			}
+		}
+		highlight_portrait = scope:blessing_teacher_2
+
+		# How much of it sticks decides how long the boon lasts
+		duel = {
+			skill = learning
+			value = witch_blessing_difficulty_value
+			25 = {
+				desc = witchimproved.1001.great.t
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 5
+				}
+				# A better teacher makes the lesson last
+				modifier = {
+					add = 15
+					scope:blessing_teacher_2 = { witch_blessing_skilled_teacher_trigger = yes }
+				}
+				modifier = {
+					add = 15
+					scope:blessing_teacher_2 = { witch_blessing_master_teacher_trigger = yes }
+				}
+				min = 5
+
+				witch_blessing_teacher_boon_effect = { SKILL = scope:blessing_skill_2 TEACHER = scope:blessing_teacher_2 HOST_MONTHS = 24 GUEST_MONTHS = 12 TITLE = witchimproved.1001.great.t }
+			}
+			50 = {
+				desc = witchimproved.1001.normal.t
+
+				witch_blessing_teacher_boon_effect = { SKILL = scope:blessing_skill_2 TEACHER = scope:blessing_teacher_2 HOST_MONTHS = 12 GUEST_MONTHS = 6 TITLE = witchimproved.1001.normal.t }
+			}
+			25 = {
+				desc = witchimproved.1001.poor.t
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -5
+				}
+				min = 5
+
+				witch_blessing_teacher_boon_effect = { SKILL = scope:blessing_skill_2 TEACHER = scope:blessing_teacher_2 HOST_MONTHS = 6 GUEST_MONTHS = 3 TITLE = witchimproved.1001.poor.t }
+			}
+		}
+
+		stress_and_fulfillment_impact = {
+			lazy = minor_stress_impact_gain
+		}
+
+		ai_chance = {
+			base = 20
+			# Learn what you are working on, and how to fight when at war
+			modifier = {
+				add = 20
+				OR = {
+					AND = {
+						scope:blessing_skill_2 = flag:diplomacy
+						has_lifestyle = diplomacy_lifestyle
+					}
+					AND = {
+						scope:blessing_skill_2 = flag:martial
+						has_lifestyle = martial_lifestyle
+					}
+					AND = {
+						scope:blessing_skill_2 = flag:stewardship
+						has_lifestyle = stewardship_lifestyle
+					}
+					AND = {
+						scope:blessing_skill_2 = flag:intrigue
+						has_lifestyle = intrigue_lifestyle
+					}
+					AND = {
+						scope:blessing_skill_2 = flag:learning
+						has_lifestyle = learning_lifestyle
+					}
+				}
+			}
+			modifier = {
+				add = 30
+				scope:blessing_skill_2 = flag:martial
+				is_at_war = yes
+			}
+		}
+	}
+
+	# Teacher 3
+	option = {
+		trigger = {
+			exists = scope:blessing_teacher_3
+			NOT = { scope:blessing_teacher_3 = scope:blessing_teacher_1 }
+			NOT = { scope:blessing_teacher_3 = scope:blessing_teacher_2 }
+			trigger_if = {
+				limit = { exists = scope:health_expert }
+				NOT = { scope:blessing_teacher_3 = scope:health_expert }
+			}
+			trigger_if = {
+				limit = { exists = scope:sex_partner }
+				NOT = { scope:blessing_teacher_3 = scope:sex_partner }
+			}
+		}
+		name = {
+			text = {
+				desc = witchimproved.1001.teacher_3
+				first_valid = {
+					triggered_desc = {
+						trigger = { scope:blessing_skill_3 = flag:diplomacy }
+						desc = witch.3014.b.diplomacy
+					}
+					triggered_desc = {
+						trigger = { scope:blessing_skill_3 = flag:martial }
+						desc = witch.3014.b.martial
+					}
+					triggered_desc = {
+						trigger = { scope:blessing_skill_3 = flag:stewardship }
+						desc = witch.3014.b.stewardship
+					}
+					triggered_desc = {
+						trigger = { scope:blessing_skill_3 = flag:intrigue }
+						desc = witch.3014.b.intrigue
+					}
+					triggered_desc = {
+						trigger = { scope:blessing_skill_3 = flag:learning }
+						desc = witch.3014.b.learning
+					}
+				}
+			}
+		}
+		highlight_portrait = scope:blessing_teacher_3
+
+		# How much of it sticks decides how long the boon lasts
+		duel = {
+			skill = learning
+			value = witch_blessing_difficulty_value
+			25 = {
+				desc = witchimproved.1001.great.t
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 5
+				}
+				# A better teacher makes the lesson last
+				modifier = {
+					add = 15
+					scope:blessing_teacher_3 = { witch_blessing_skilled_teacher_trigger = yes }
+				}
+				modifier = {
+					add = 15
+					scope:blessing_teacher_3 = { witch_blessing_master_teacher_trigger = yes }
+				}
+				min = 5
+
+				witch_blessing_teacher_boon_effect = { SKILL = scope:blessing_skill_3 TEACHER = scope:blessing_teacher_3 HOST_MONTHS = 24 GUEST_MONTHS = 12 TITLE = witchimproved.1001.great.t }
+			}
+			50 = {
+				desc = witchimproved.1001.normal.t
+
+				witch_blessing_teacher_boon_effect = { SKILL = scope:blessing_skill_3 TEACHER = scope:blessing_teacher_3 HOST_MONTHS = 12 GUEST_MONTHS = 6 TITLE = witchimproved.1001.normal.t }
+			}
+			25 = {
+				desc = witchimproved.1001.poor.t
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -5
+				}
+				min = 5
+
+				witch_blessing_teacher_boon_effect = { SKILL = scope:blessing_skill_3 TEACHER = scope:blessing_teacher_3 HOST_MONTHS = 6 GUEST_MONTHS = 3 TITLE = witchimproved.1001.poor.t }
+			}
+		}
+
+		stress_and_fulfillment_impact = {
+			lazy = minor_stress_impact_gain
+		}
+
+		ai_chance = {
+			base = 20
+			# Learn what you are working on, and how to fight when at war
+			modifier = {
+				add = 20
+				OR = {
+					AND = {
+						scope:blessing_skill_3 = flag:diplomacy
+						has_lifestyle = diplomacy_lifestyle
+					}
+					AND = {
+						scope:blessing_skill_3 = flag:martial
+						has_lifestyle = martial_lifestyle
+					}
+					AND = {
+						scope:blessing_skill_3 = flag:stewardship
+						has_lifestyle = stewardship_lifestyle
+					}
+					AND = {
+						scope:blessing_skill_3 = flag:intrigue
+						has_lifestyle = intrigue_lifestyle
+					}
+					AND = {
+						scope:blessing_skill_3 = flag:learning
+						has_lifestyle = learning_lifestyle
+					}
+				}
+			}
+			modifier = {
+				add = 30
+				scope:blessing_skill_3 = flag:martial
+				is_at_war = yes
+			}
+		}
+	}
+
+	# The healer's regimen
+	option = {
+		trigger = { exists = scope:health_expert }
+		name = witchimproved.1001.a
+		highlight_portrait = scope:health_expert
+
+		# How much of it sticks decides how long the boon lasts
+		duel = {
+			skill = learning
+			value = witch_blessing_difficulty_value
+			25 = {
+				desc = witchimproved.1001.great.t
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 5
+				}
+				# A better healer gives better advice
+				modifier = {
+					add = 15
+					scope:health_expert = { learning >= high_skill_rating }
+				}
+				modifier = {
+					add = 15
+					scope:health_expert = { learning >= extremely_high_skill_rating }
+				}
+				min = 5
+
+				witch_blessing_add_boon_effect = { MODIFIER = witch_blessing_health_boon HOST_MONTHS = 24 GUEST_MONTHS = 12 TITLE = witchimproved.1001.great.t ICON = scope:health_expert }
+			}
+			50 = {
+				desc = witchimproved.1001.normal.t
+
+				witch_blessing_add_boon_effect = { MODIFIER = witch_blessing_health_boon HOST_MONTHS = 12 GUEST_MONTHS = 6 TITLE = witchimproved.1001.normal.t ICON = scope:health_expert }
+			}
+			25 = {
+				desc = witchimproved.1001.poor.t
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -5
+				}
+				min = 5
+
+				witch_blessing_add_boon_effect = { MODIFIER = witch_blessing_health_boon HOST_MONTHS = 6 GUEST_MONTHS = 3 TITLE = witchimproved.1001.poor.t ICON = scope:health_expert }
+			}
+		}
+
+		stress_and_fulfillment_impact = {
+			lazy = minor_stress_impact_gain
+		}
+
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 50
+				has_any_illness = yes
+			}
+			modifier = {
+				add = 20
+				age >= 50
+			}
+		}
+	}
+
+	# A night with your soulmate
+	option = {
+		trigger = {
+			exists = scope:sex_partner
+			has_relation_soulmate = scope:sex_partner
+		}
+		name = witch.3014.e
+		highlight_portrait = scope:sex_partner
+
+		witch_blessing_add_boon_effect = { MODIFIER = witch_blessing_fertility_boon HOST_MONTHS = 12 GUEST_MONTHS = 6 TITLE = witchimproved.1001.boon.t ICON = scope:sex_partner }
+
+		ai_chance = {
+			base = 10
+			# Still no child
+			modifier = {
+				add = 50
+				NOT = {
+					any_child = { is_alive = yes }
+				}
+			}
+		}
+	}
+
+	# Relax and indulge: a little of everything, and a real rest
+	option = {
+		trigger = {
+			calc_true_if = {
+				amount <= 4
+				exists = scope:blessing_teacher_1
+				exists = scope:blessing_teacher_2
+				exists = scope:blessing_teacher_3
+				exists = scope:health_expert
+				AND = {
+					exists = scope:sex_partner
+					has_relation_soulmate = scope:sex_partner
+				}
+			}
+		}
+		name = witch.3014.f
+
+		witch_blessing_add_boon_effect = { MODIFIER = witch_blessing_allrounder_boon HOST_MONTHS = 12 GUEST_MONTHS = 6 TITLE = witchimproved.1001.boon.t ICON = root }
+
+		stress_and_fulfillment_impact = {
+			base = major_stress_loss
+			gregarious = minor_stress_impact_loss
+			drunkard = minor_stress_impact_loss
+			hashishiyah = minor_stress_impact_loss
+			comfort_eater = minor_stress_impact_loss
+		}
+
+		ai_chance = {
+			base = 5
+			modifier = {
+				add = 40
+				stress_level >= 2
+			}
+		}
+	}
+}
+
+###################
+# HEX ENEMY INTENT
+###################
+# witch.3014 (after) -> witchimproved.1005 (victim) -> witchimproved.1002 (hex) -> witchimproved.1003 (lands weeks later)
+# Any attendee with curse_enemy_intent goes through this, host or guest.
+
+# Hex Enemy, step 1 - choose the victim among your murder scheme targets and rivals (three at a time)
+# Saves scope:hexer and scope:target, then fires witchimproved.1002.
+witchimproved.1005 = {
+	type = activity_event
+	title = witchimproved.1005.t
+	desc = witchimproved.1005.desc
+	theme = witchcraft
+	override_background = {
+		reference = bp1_bonfire
+	}
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	lower_left_portrait = {
+		trigger = { exists = scope:hex_candidate_1 }
+		character = scope:hex_candidate_1
+	}
+	lower_center_portrait = {
+		trigger = { exists = scope:hex_candidate_2 }
+		character = scope:hex_candidate_2
+	}
+	lower_right_portrait = {
+		trigger = { exists = scope:hex_candidate_3 }
+		character = scope:hex_candidate_3
+	}
+
+	immediate = {
+		witch_hex_find_candidates_effect = yes
+	}
+
+	option = {
+		trigger = { exists = scope:hex_candidate_1 }
+		name = witchimproved.1005.a
+		highlight_portrait = scope:hex_candidate_1
+
+		witch_hex_choose_victim_effect = { VICTIM = scope:hex_candidate_1 }
+
+		ai_chance = {
+			base = 10
+			# Prefer the one you already want dead
+			modifier = {
+				add = 30
+				is_scheming_against = { target = scope:hex_candidate_1 type = murder }
+			}
+		}
+	}
+
+	option = {
+		trigger = { exists = scope:hex_candidate_2 }
+		name = witchimproved.1005.b
+		highlight_portrait = scope:hex_candidate_2
+
+		witch_hex_choose_victim_effect = { VICTIM = scope:hex_candidate_2 }
+
+		ai_chance = {
+			base = 10
+			# Prefer the one you already want dead
+			modifier = {
+				add = 30
+				is_scheming_against = { target = scope:hex_candidate_2 type = murder }
+			}
+		}
+	}
+
+	option = {
+		trigger = { exists = scope:hex_candidate_3 }
+		name = witchimproved.1005.c
+		highlight_portrait = scope:hex_candidate_3
+
+		witch_hex_choose_victim_effect = { VICTIM = scope:hex_candidate_3 }
+
+		ai_chance = {
+			base = 10
+			# Prefer the one you already want dead
+			modifier = {
+				add = 30
+				is_scheming_against = { target = scope:hex_candidate_3 type = murder }
+			}
+		}
+	}
+
+	# Someone else: show the next three, or start over from the first ones
+	option = {
+		trigger = {
+			OR = {
+				exists = scope:hex_candidate_4
+				scope:hex_has_passed_over = flag:yes
+			}
+		}
+		name = witchimproved.1005.d
+
+		hidden_effect = {
+			if = {
+				limit = { exists = scope:hex_candidate_4 }
+				scope:hex_candidate_1 = { add_character_flag = { flag = witch_hex_passed_over days = 1 } }
+				scope:hex_candidate_2 = { add_character_flag = { flag = witch_hex_passed_over days = 1 } }
+				scope:hex_candidate_3 = { add_character_flag = { flag = witch_hex_passed_over days = 1 } }
+			}
+			else = {
+				witch_hex_clear_passed_over_effect = yes
+			}
+			trigger_event = witchimproved.1005
+		}
+
+		ai_chance = {
+			base = 0
+		}
+	}
+
+	# No one
+	option = {
+		name = witchimproved.1005.e
+
+		hidden_effect = {
+			witch_hex_clear_passed_over_effect = yes
+		}
+
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+# Hex Enemy, step 2 - choose the hex. Each one is a skill roll: it can take hold, come to nothing or turn on the hexer.
+# Requires scope:target (from witchimproved.1005). Saves scope:hex_type and scope:hex_result for witchimproved.1003.
+witchimproved.1002 = {
+	type = activity_event
+	title = witchimproved.1002.t
+	desc = {
+		desc = witchimproved.1002.desc.start
+		desc = witchimproved.1002.desc.mid
+		desc = witchimproved.1002.desc.end
+	}
+	theme = witchcraft
+	override_background = {
+		reference = bp1_bonfire
+	}
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	lower_center_portrait = scope:target
+
+	immediate = {
+		witch_hex_prepare_effect = yes
+	}
+
+	# Despair: a rumor of a curse. Free.
+	option = {
+		name = witchimproved.1002.a
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+			forgiving = medium_stress_impact_gain
+			honest = minor_stress_impact_gain
+		}
+
+		save_scope_value_as = { name = hex_type value = flag:despair }
+		duel = {
+			skill = intrigue
+			value = witch_hex_difficulty_value
+			75 = {
+				desc = witchimproved.1002.duel.success
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 5
+				}
+				min = 10
+
+				save_scope_value_as = { name = hex_result value = flag:success }
+				custom_tooltip = witchimproved.1002.success.tt
+				show_as_tooltip = {
+					scope:target = { witch_hex_despair_effect = yes }
+				}
+				witch_hex_murder_tooltip_effect = yes
+			}
+			25 = {
+				desc = witchimproved.1002.duel.failure
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -5
+				}
+				min = 10
+
+				custom_tooltip = witchimproved.1002.failure.tt
+				hidden_effect = {
+					witch_hex_roll_failure_effect = yes
+				}
+			}
+		}
+		custom_tooltip = witchimproved.1002.discovery.tt
+
+		# Lands weeks later, see witchimproved.1003
+		hidden_effect = {
+			trigger_event = { id = witchimproved.1003 days = { 21 28 } }
+		}
+
+		ai_chance = {
+			base = 40
+			ai_value_modifier = {
+				ai_rationality = 1
+				ai_vengefulness = 0.5
+			}
+			modifier = {
+				add = 20
+				intrigue >= witch_hex_difficulty_value
+			}
+		}
+	}
+
+	# Sickness: a tainted gift. Costs piety; a herbalist, physician or alchemist in the circle helps.
+	option = {
+		name = witchimproved.1002.b
+		trigger = {
+			piety >= minor_piety_value
+		}
+		show_as_unavailable = {
+			piety < minor_piety_value
+		}
+
+		add_piety = minor_piety_loss
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+			forgiving = medium_stress_impact_gain
+			honest = minor_stress_impact_gain
+		}
+
+		save_scope_value_as = { name = hex_type value = flag:sickness }
+		duel = {
+			skill = learning
+			value = witch_hex_sickness_difficulty_value
+			75 = {
+				desc = witchimproved.1002.duel.success
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 5
+				}
+				min = 10
+
+				save_scope_value_as = { name = hex_result value = flag:success }
+				custom_tooltip = witchimproved.1002.success.tt
+				show_as_tooltip = {
+					scope:target = { witch_hex_sickness_effect = yes }
+				}
+				custom_tooltip = witchimproved.1002.b.ill.tt
+				witch_hex_murder_tooltip_effect = yes
+			}
+			25 = {
+				desc = witchimproved.1002.duel.failure
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -5
+				}
+				min = 10
+
+				custom_tooltip = witchimproved.1002.failure.tt
+				hidden_effect = {
+					witch_hex_roll_failure_effect = yes
+				}
+			}
+		}
+		custom_tooltip = witchimproved.1002.discovery.tt
+
+		# Lands weeks later, see witchimproved.1003
+		hidden_effect = {
+			trigger_event = { id = witchimproved.1003 days = { 21 28 } }
+		}
+
+		ai_chance = {
+			base = 40
+			ai_value_modifier = {
+				ai_rationality = 0.5
+				ai_vengefulness = 1
+			}
+			modifier = {
+				add = 20
+				learning >= witch_hex_sickness_difficulty_value
+			}
+			# Do not spend the last of your piety on it
+			modifier = {
+				add = -30
+				piety < medium_piety_value
+			}
+		}
+	}
+
+	# Pestilence: infected goods carried into the capital. Master witches only, and it can spread.
+	option = {
+		name = witchimproved.1002.c
+		trigger = {
+			exists = scope:target.capital_province
+			scope:target = {
+				is_ruler = yes
+				is_landed = yes
+			}
+			witch_improved_is_master_witch_trigger = yes
+			piety >= massive_piety_value
+		}
+		show_as_unavailable = {
+			OR = {
+				piety < massive_piety_value
+				NOT = { witch_improved_is_master_witch_trigger = yes }
+			}
+		}
+
+		add_piety = massive_piety_loss
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+			forgiving = medium_stress_impact_gain
+			honest = minor_stress_impact_gain
+		}
+
+		save_scope_value_as = { name = hex_type value = flag:pestilence }
+		duel = {
+			skill = intrigue
+			value = witch_hex_pestilence_difficulty_value
+			75 = {
+				desc = witchimproved.1002.duel.success
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 5
+				}
+				min = 10
+
+				save_scope_value_as = { name = hex_result value = flag:success }
+				custom_tooltip = witchimproved.1002.success.tt
+				custom_tooltip = witchimproved.1002.c.tt
+				custom_tooltip = witchimproved.1002.c.spread.tt
+				witch_hex_murder_tooltip_effect = yes
+			}
+			25 = {
+				desc = witchimproved.1002.duel.failure
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -5
+				}
+				min = 10
+
+				custom_tooltip = witchimproved.1002.failure.tt
+				hidden_effect = {
+					witch_hex_roll_failure_effect = yes
+				}
+			}
+		}
+		custom_tooltip = witchimproved.1002.discovery.tt
+
+		# Lands weeks later, see witchimproved.1003
+		hidden_effect = {
+			trigger_event = { id = witchimproved.1003 days = { 30 60 } }
+		}
+
+		ai_chance = {
+			base = 20
+			ai_value_modifier = {
+				ai_vengefulness = 1.5
+			}
+			modifier = {
+				add = -50
+				piety < monumental_piety_value
+			}
+			modifier = {
+				add = -100
+				has_trait = compassionate
+			}
+		}
+	}
+}
+
+# Hex Enemy, step 3 - the hex lands (hidden, weeks after witchimproved.1002)
+# Root = the hexer. Reads scope:target, scope:hex_type, scope:hex_result, scope:hex_helper (optional).
+witchimproved.1003 = {
+	hidden = yes
+
+	immediate = {
+		# The victim died, or lost the capital the pestilence was meant for
+		if = {
+			limit = {
+				OR = {
+					scope:target = { is_alive = no }
+					AND = {
+						scope:hex_type = flag:pestilence
+						scope:target = { NOT = { exists = capital_province } }
+					}
+				}
+			}
+			send_interface_toast = {
+				title = witchimproved.1003.fizzle.t
+				left_icon = scope:target
+			}
+		}
+		else = {
+			if = {
+				limit = { scope:hex_result = flag:success }
+				if = {
+					limit = { scope:hex_type = flag:despair }
+					send_interface_toast = {
+						title = witchimproved.1003.success.t
+						left_icon = scope:target
+						show_as_tooltip = {
+							scope:target = { witch_hex_despair_effect = yes }
+						}
+					}
+					scope:target = {
+						send_interface_toast = {
+							title = witchimproved.1003.target.despair.t
+							witch_hex_despair_effect = yes
+						}
+						# Now and then the fear takes root for good
+						hidden_effect = {
+							random = {
+								chance = 5
+								if = {
+									limit = {
+										NOR = {
+											has_trait = paranoid
+											has_trait = trusting
+										}
+									}
+									add_trait = paranoid
+								}
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = { scope:hex_type = flag:sickness }
+					send_interface_toast = {
+						title = witchimproved.1003.success.t
+						left_icon = scope:target
+						show_as_tooltip = {
+							scope:target = { witch_hex_sickness_effect = yes }
+						}
+					}
+					scope:target = {
+						send_interface_toast = {
+							title = witchimproved.1003.target.sickness.t
+							witch_hex_sickness_effect = yes
+						}
+						# The gift may also make them properly ill, more often when a skilled hand prepared it
+						hidden_effect = {
+							if = {
+								limit = { exists = scope:hex_helper }
+								random = {
+									chance = 45
+									if = {
+										limit = { can_contract_disease_trigger = { DISEASE = ill } }
+										contract_disease_effect = { DISEASE = ill TREATMENT_EVENT = yes }
+									}
+								}
+							}
+							else = {
+								random = {
+									chance = 30
+									if = {
+										limit = { can_contract_disease_trigger = { DISEASE = ill } }
+										contract_disease_effect = { DISEASE = ill TREATMENT_EVENT = yes }
+									}
+								}
+							}
+						}
+					}
+				}
+				else = {
+					send_interface_toast = {
+						title = witchimproved.1003.success.t
+						left_icon = scope:target
+						scope:target.capital_province = { witch_hex_epidemic_outbreak_effect = yes }
+					}
+				}
+				hidden_effect = {
+					witch_hex_murder_scheme_bonus_effect = yes
+				}
+			}
+			else_if = {
+				limit = { scope:hex_result = flag:backfire }
+				send_interface_toast = {
+					title = witchimproved.1003.backfire.t
+					left_icon = scope:target
+					witch_hex_backfire_effect = yes
+				}
+			}
+			else_if = {
+				limit = { scope:hex_result = flag:fizzle }
+				send_interface_toast = {
+					title = witchimproved.1003.fizzle.t
+					left_icon = scope:target
+				}
+			}
+
+			# Does the victim learn who was behind it?
+			random = {
+				chance = witch_hex_discovery_chance_value
+				witch_hex_discovered_effect = yes
+			}
+		}
+	}
+}
+
+# Forbidden knowledge event - lifestyle reward for the current focus, the host chooses how much to risk
+# Fired for the host from the 'after' of witch.3014, which has already revealed secrets and applied the ceremony outcome.
+# Optional saved scope from witch.3010: scope:grand_rite_ceremony_outcome. Saves scope:knowledge_guide when a suitable guest attends.
+witchimproved.1004 = {
+	type = activity_event
+	title = witchimproved.1004.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { witch_improved_good_ceremony_trigger = yes }
+				desc = witchimproved.1004.good.desc
+			}
+			triggered_desc = {
+				trigger = { witch_improved_poor_ceremony_trigger = yes }
+				desc = witchimproved.1004.poor.desc
+			}
+		}
+		desc = witchimproved.1004.desc
+		triggered_desc = {
+			trigger = { witch_improved_strong_brew_trigger = yes }
+			desc = witchimproved.1004.brew.desc
+		}
+		triggered_desc = {
+			trigger = { exists = scope:knowledge_guide }
+			desc = witchimproved.1004.guide.desc
+		}
+	}
+	theme = witchcraft
+	override_background = {
+		reference = bp1_bonfire
+	}
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	right_portrait = {
+		trigger = { exists = scope:knowledge_guide }
+		character = scope:knowledge_guide
+		animation = personality_rational
+	}
+
+	immediate = {
+		add_stress = minor_stress_gain
+
+		# A guest who can read the old texts with you
+		scope:activity = {
+			random_attending_character = {
+				limit = {
+					NOT = { this = root }
+					OR = {
+						has_trait = lifestyle_mystic
+						has_trait = lifestyle_herbalist
+						learning >= high_skill_rating
+					}
+				}
+				weight = {
+					base = 1
+					modifier = { add = learning }
+				}
+				save_scope_as = knowledge_guide
+			}
+		}
+	}
+
+	# Read everything: the biggest reward, the worst failure
+	option = {
+		name = witchimproved.1004.a
+		add_internal_flag = dangerous
+
+		stress_and_fulfillment_impact = {
+			base = minor_stress_impact_gain
+			craven = major_stress_impact_gain
+			paranoid = major_stress_impact_gain
+			lazy = minor_stress_impact_gain
+		}
+
+		duel = {
+			skill = learning
+			value = witch_forbidden_knowledge_difficulty_value
+			75 = {
+				desc = witch.3010.a.great
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 5
+				}
+				min = 10
+
+				witch_forbidden_knowledge_full_reward_effect = yes
+			}
+			25 = {
+				desc = witch.3010.a.poor
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -5
+				}
+				min = 10
+
+				# Something still sticks
+				witch_improved_add_current_lifestyle_xp_effect = { XP = 250 }
+				show_as_tooltip = { custom_tooltip = forbidden_knowledge_risk_tooltip }
+				hidden_effect = {
+					witch_forbidden_knowledge_failure_effect = yes
+				}
+			}
+		}
+
+		ai_chance = {
+			base = 20
+			ai_value_modifier = {
+				ai_greed = 0.5
+				ai_boldness = 0.5
+			}
+			# Only rulers who can actually read the thing should gamble
+			modifier = {
+				add = 40
+				learning >= witch_forbidden_knowledge_difficulty_value
+			}
+			modifier = {
+				add = -100
+				learning < witch_forbidden_knowledge_ai_reckless_value
+			}
+			modifier = { add = -100 has_trait = craven }
+			modifier = { add = -100 has_trait = paranoid }
+			modifier = { add = -100 has_trait = lazy }
+		}
+	}
+
+	# Read it with a knowledgeable guest: easier, a smaller reward, a mild failure
+	option = {
+		trigger = { exists = scope:knowledge_guide }
+		name = witchimproved.1004.c
+		highlight_portrait = scope:knowledge_guide
+
+		stress_and_fulfillment_impact = {
+			craven = minor_stress_impact_gain
+			paranoid = minor_stress_impact_gain
+			shy = minor_stress_impact_gain
+		}
+
+		duel = {
+			skill = learning
+			value = witch_forbidden_knowledge_guided_difficulty_value
+			75 = {
+				desc = witch.3010.a.great
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 5
+				}
+				min = 10
+
+				witch_improved_add_current_lifestyle_perk_effect = { POINTS = 1 }
+			}
+			25 = {
+				desc = witch.3010.a.poor
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -5
+				}
+				min = 10
+
+				witch_improved_add_current_lifestyle_xp_effect = { XP = 250 }
+				add_stress = medium_stress_gain
+			}
+		}
+
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_rationality = 0.5
+			}
+			modifier = {
+				add = 30
+				learning >= witch_forbidden_knowledge_guided_difficulty_value
+			}
+		}
+	}
+
+	# Take only a little: half a perk point worth of experience, no roll
+	option = {
+		name = witchimproved.1004.b
+
+		witch_improved_add_current_lifestyle_xp_effect = { XP = 500 }
+
+		ai_chance = {
+			base = 40
+			ai_value_modifier = {
+				ai_rationality = 1
+			}
+		}
+	}
+}
+
+#############################
+# BREW OPTION EVENTS        #
+#############################
+# witchimproved.1010-1019 - Grand Rite brew option (fired by witch_improved_brew_outcome_effect, host only)
+#   1010 tea | 1011 strong: cured | 1012 strong: healthy, medium boost | 1013 strong: not cured, small boost | 1014 strong: worsened
+# Optional saved scope: scope:brew_helper = attending herbalist / court physician, shown as the right portrait
+
+witchimproved.1010 = {
+	type = activity_event
+	title = witchimproved.1010.t
+	desc = {
+		desc = witchimproved.1010.desc
+		triggered_desc = {
+			trigger = { exists = scope:brew_helper }
+			desc = witchimproved.1010.helper.desc
+		}
+	}
+	theme = witchcraft
+	override_background = {
+		reference = bp1_bonfire
+	}
+	left_portrait = {
+		character = root
+		animation = drink
+	}
+	right_portrait = {
+		trigger = { exists = scope:brew_helper }
+		character = scope:brew_helper
+		animation = personality_rational
+	}
+
+	option = {
+		name = witchimproved.1010.a
+		add_character_modifier = {
+			modifier = witch_brew_tea_modifier
+			years = 2
+		}
+	}
+}
+
+witchimproved.1011 = {
+	type = activity_event
+	title = witchimproved.1011.t
+	desc = {
+		desc = witchimproved.1011.desc
+		triggered_desc = {
+			trigger = { exists = scope:brew_helper }
+			desc = witchimproved.1011.helper.desc
+		}
+	}
+	theme = witchcraft
+	override_background = {
+		reference = bp1_bonfire
+	}
+	left_portrait = {
+		character = root
+		animation = ecstasy
+	}
+	right_portrait = {
+		trigger = { exists = scope:brew_helper }
+		character = scope:brew_helper
+		animation = personality_rational
+	}
+
+	option = {
+		name = witchimproved.1011.a
+		custom_tooltip = witchimproved.1011.tt
+		hidden_effect = {
+			witch_improved_cure_worst_disease_effect = yes
+		}
+	}
+}
+
+witchimproved.1012 = {
+	type = activity_event
+	title = witchimproved.1012.t
+	desc = {
+		desc = witchimproved.1012.desc
+		triggered_desc = {
+			trigger = { exists = scope:brew_helper }
+			desc = witchimproved.1012.helper.desc
+		}
+	}
+	theme = witchcraft
+	override_background = {
+		reference = bp1_bonfire
+	}
+	left_portrait = {
+		character = root
+		animation = ecstasy
+	}
+	right_portrait = {
+		trigger = { exists = scope:brew_helper }
+		character = scope:brew_helper
+		animation = personality_rational
+	}
+
+	option = {
+		name = witchimproved.1012.a
+		add_character_modifier = {
+			modifier = witch_brew_vigor_modifier
+			months = 6
+		}
+	}
+}
+
+witchimproved.1013 = {
+	type = activity_event
+	title = witchimproved.1013.t
+	desc = {
+		desc = witchimproved.1013.desc
+		triggered_desc = {
+			trigger = { exists = scope:brew_helper }
+			desc = witchimproved.1013.helper.desc
+		}
+	}
+	theme = witchcraft
+	override_background = {
+		reference = bp1_bonfire
+	}
+	left_portrait = {
+		character = root
+		animation = ecstasy
+	}
+	right_portrait = {
+		trigger = { exists = scope:brew_helper }
+		character = scope:brew_helper
+		animation = personality_rational
+	}
+
+	option = {
+		name = witchimproved.1013.a
+		add_character_modifier = {
+			modifier = witch_brew_recovery_modifier
+			months = 6
+		}
+	}
+}
+
+witchimproved.1014 = {
+	type = activity_event
+	title = witchimproved.1014.t
+	desc = {
+		triggered_desc = {
+			trigger = { has_treatable_disease_trigger = yes }
+			desc = witchimproved.1014.sick.desc
+		}
+		triggered_desc = {
+			trigger = { NOT = { has_treatable_disease_trigger = yes } }
+			desc = witchimproved.1014.healthy.desc
+		}
+		triggered_desc = {
+			trigger = { exists = scope:brew_helper }
+			desc = witchimproved.1014.helper.desc
+		}
+	}
+	theme = witchcraft
+	override_background = {
+		reference = bp1_bonfire
+	}
+	left_portrait = {
+		character = root
+		animation = paranoia
+	}
+	right_portrait = {
+		trigger = { exists = scope:brew_helper }
+		character = scope:brew_helper
+		animation = personality_rational
+	}
+
+	option = {
+		name = witchimproved.1014.a
+		add_character_modifier = {
+			modifier = witch_brew_sickness_modifier
+			months = 6
+		}
+		add_stress = minor_stress_gain
+		scope:brew_helper ?= {
+			add_opinion = {
+				target = root
+				modifier = witch_brew_failed_opinion
+			}
+		}
+	}
+}

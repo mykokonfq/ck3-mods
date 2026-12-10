@@ -1,0 +1,135 @@
+﻿has_any_lifestyle_trigger = {
+	OR = {
+		has_lifestyle = diplomacy_lifestyle
+		has_lifestyle = martial_lifestyle
+		has_lifestyle = stewardship_lifestyle
+		has_lifestyle = intrigue_lifestyle
+		has_lifestyle = learning_lifestyle
+		has_lifestyle = wanderer_lifestyle
+	}
+}
+
+has_any_rival_or_murder_target_trigger = {
+	OR = {
+		num_of_relation_rival > 0
+		any_scheme = {
+			type = murder
+		}
+	}
+}
+
+witch_3014_can_have_sex_trigger = {
+	is_adult = yes
+	NOR = {
+		has_sexuality = asexual
+		has_trait = celibate
+	}
+	trigger_if = {
+		limit = { NOT = { is_consort_of = root } }
+		might_cheat_on_every_partner_trigger = yes
+	}
+}
+
+witch_3014_sex_partner_trigger = {
+	witch_3014_can_have_sex_trigger = yes
+	this != root
+	is_ai = yes
+	save_temporary_scope_as = seduction_target
+	matching_gender_and_sexuality_trigger = { CHARACTER_1 = scope:seduction_target CHARACTER_2 = root }
+}
+
+witch_3014_loved_sex_partner_trigger = {
+	witch_3014_sex_partner_trigger = yes
+	OR = {
+		has_relation_lover = root
+		is_consort_of = root
+		has_relation_soulmate = root
+	}
+}
+
+court_alchemist_validity_trigger = {
+	base_court_position_validity_trigger = { EMPLOYER = $EMPLOYER$ }
+	has_trait = lifestyle_mystic
+	is_landed = no
+	custom_tooltip = {
+		text = none_does_not_have_a_full_time_job
+		trigger_if = {
+			limit = { NOT = { has_court_position = court_alchemist_court_position } }
+			court_position_does_not_already_have_a_job_trigger = yes # This positions is considered a job, and cannot be held at the same time as another similar position
+		}
+	}
+}
+
+# Can tend to the host during the brew of a Grand Rite: an herbalist, a court physician, a court alchemist
+# or a court herbalist. Scope: character
+# is_court_herbalist_trigger is a stub here (00000_witch_improved_compat_stubs.txt); the Court Herbalist mod overrides it.
+# Never name court_herbalist_court_position in this mod: the key is validated at load and errors when that mod is absent.
+witch_improved_brew_helper_trigger = {
+	is_alive = yes
+	OR = {
+		has_trait = lifestyle_herbalist
+		has_court_position = court_physician_court_position
+		has_court_position = court_alchemist_court_position
+		is_court_herbalist_trigger = yes
+	}
+}
+
+# How did the host perform the rite in witch.3010? Safe to use when no outcome was saved.
+witch_improved_good_ceremony_trigger = {
+	exists = scope:grand_rite_ceremony_outcome
+	OR = {
+		scope:grand_rite_ceremony_outcome = flag:great_translation
+		scope:grand_rite_ceremony_outcome = flag:great_tricks
+		scope:grand_rite_ceremony_outcome = flag:great_improvisation
+		scope:grand_rite_ceremony_outcome = flag:offering
+	}
+}
+
+witch_improved_poor_ceremony_trigger = {
+	exists = scope:grand_rite_ceremony_outcome
+	OR = {
+		scope:grand_rite_ceremony_outcome = flag:poor_translation
+		scope:grand_rite_ceremony_outcome = flag:poor_tricks
+		scope:grand_rite_ceremony_outcome = flag:poor_improvisation
+	}
+}
+
+# Was the strong brew chosen for the current Grand Rite?
+witch_improved_strong_brew_trigger = {
+	exists = scope:activity
+	scope:activity = {
+		has_activity_option = { category = rite_option_brew option = rite_brew_strong }
+	}
+}
+
+# Witch trait track levels (see zz_witch_traits.txt). Scope: character
+witch_improved_is_adept_witch_trigger = {
+	has_trait = witch
+	has_trait_xp = { trait = witch value >= 50 }
+}
+
+witch_improved_is_master_witch_trigger = {
+	has_trait = witch
+	has_trait_xp = { trait = witch value >= 100 }
+}
+
+# Seek Blessing: how good is this teacher at what they teach? Scope: the teacher
+witch_blessing_skilled_teacher_trigger = {
+	OR = {
+		diplomacy >= high_skill_rating
+		martial >= high_skill_rating
+		stewardship >= high_skill_rating
+		intrigue >= high_skill_rating
+		learning >= high_skill_rating
+	}
+}
+
+witch_blessing_master_teacher_trigger = {
+	OR = {
+		diplomacy >= extremely_high_skill_rating
+		martial >= extremely_high_skill_rating
+		stewardship >= extremely_high_skill_rating
+		intrigue >= extremely_high_skill_rating
+		learning >= extremely_high_skill_rating
+	}
+}

@@ -1,0 +1,15 @@
+﻿l_polish:
+ coven_elective_succession_law:1 "Elekcja Zakonu"
+ coven_elective_succession_law_subname:0 "Zgromadzenie"
+ coven_elective_succession_law_effects:2 "[ruler|E] i wszyscy [de_jure|E] [vassals|E] [GetTrait('witch').GetName( GetNullCharacter )] (oprócz Baronów) mogą nominować [title_heir|E] spośród [extended_family|E] władcy, wszystkich dostępnych [claimants|E] i wszystkich [de_jure|E] [vassals|E], którzy są dorosłymi z [piety_level|E] 4 lub wyższym. Kandydaci nie muszą być [GetTrait('witch').GetName( GetNullCharacter )]\n[voting_power|E] w tym [succession_law|E] jest wpływane przez [learning|E], Wiek, [piety_level|E] i doświadczenie [trait|E] [GetTrait('witch').GetName( GetNullCharacter )] [elector|E]."
+
+ coven_elective_candidates:0 "Rozszerzona Rodzina, Pretendenci i\nWasale z Poziomem Pobożności 4 lub Wyższym"
+ coven_elective_candidates_tooltip:1 "Aby być ważnym kandydatem pod $coven_elective_succession_law$, postać musi być [GetTrait('witch').GetName( GetNullCharacter )] i spełnić jeden z następujących warunków:\n$EFFECT_LIST_BULLET$Być prawowitym członkiem [extended_family|E] władcy, który nie jest w linii dziedziczenia Teokracji lub Republiki. Dzieci kandydata nie mogą być nominowane\n$EFFECT_LIST_BULLET$Być [claimant|E] do tytułu, który nie jest w linii dziedziczenia Teokracji lub Republiki\n$EFFECT_LIST_BULLET$Być [de_jure|E] [vassal|E] z [piety_level|E] 4 lub wyższym, który nie jest w linii dziedziczenia Teokracji lub Republiki"
+ coven_elective_electors: "$feudal_elective_electors$"
+ coven_elective_electors_tooltip: "$scandinavian_elective_electors_tooltip$"
+
+ tooltip_coven_elective_learning: "[learning|E]: $VALUE|=+0$"
+ tooltip_coven_elective_age: "Wiek: $VALUE|=+0$"
+ tooltip_coven_elective_level_of_devotion: "[piety_level|E]: $VALUE|=+0$"
+ tooltip_coven_elective_witch: "Doświadczona [GetTrait('witch').GetName( GetNullCharacter )]: $VALUE|=+0$"
+ tooltip_coven_elector_vote_witch: "[candidate.GetSheHe|U] jest doświadczoną [GetTrait('witch').GetName( GetNullCharacter )]: $VALUE|=+0$"

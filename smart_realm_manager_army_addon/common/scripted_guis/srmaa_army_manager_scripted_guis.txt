@@ -1,0 +1,25 @@
+﻿srmaa_window_controller = {
+    scope = player
+    is_shown = { exists = var:srmaa_ui_open }
+    is_valid = { srmaa_is_human_player_trigger = yes }
+    effect = { remove_variable = srmaa_ui_open }
+}
+srmaa_use_native_strategy = {
+    scope = player
+    is_valid = { srmaa_is_human_player_trigger = yes }
+    effect = { remove_variable = srmaa_siege_support }
+}
+srmaa_use_siege_strategy = {
+    scope = player
+    is_valid = { srmaa_is_human_player_trigger = yes }
+    effect = { set_variable = { name = srmaa_siege_support value = yes } }
+}
+srmaa_siege_available = {
+    scope = player
+    is_valid = {
+        srmaa_is_human_player_trigger = yes
+        any_character_war = {
+            srmaa_siege_eligible_war_trigger = yes
+        }
+    }
+}

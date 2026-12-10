@@ -1,0 +1,7 @@
+﻿# WAR scope. Require the player's OWN current strength to cover 150% of the
+# entire enemy side. Distant allies cannot unlock the siege phase on their own.
+srmaa_attacker_own_siege_strength_value = {
+    value = 0
+    primary_attacker = { add = current_military_strength }
+    divide = 1.5
+}

@@ -1,234 +1,223 @@
-# ============ DARK GRIMOIRE — Решения (вкладка "Тёмный Гримуар") ============
+﻿# ============ DARK GRIMOIRE — Решения ============
 
-dg_witchcraft_decisions = {
-	mode = unlisted
+# ВСТУПЛЕНИЕ В ВЕДОВСТВО
+dg_join_witchcraft_decision = {
+	desc = dg_join_witchcraft_decision_desc
 
-	# ============================================================
-	# 1. ВСТУПЛЕНИЕ В ВЕДОВСТВО
-	# ============================================================
-	dg_join_witchcraft_decision = {
-		desc = dg_join_witchcraft_decision_desc
-		picture = { background = LL3 }
-		icon = ritual_sacrilege
-		major = yes
-
-		is_shown = {
-			age >= 16
-			NOT = { has_trait = dg_witch_stage_1 }
-			NOT = { has_trait = dg_witch_stage_2 }
-			NOT = { has_trait = dg_witch_stage_3 }
-			NOT = { has_trait = dg_witch_stage_4 }
-			# Мотив/черта ИЛИ высокая учёность/интриги
-			or = {
-				and = {
-					has_motivation = scheme_motivation
-					intrigue >= 10
-				}
-				has_trait = cynical
-				has_trait = ambitious
-				has_trait = deceitful
-				has_trait = obsessive
-				has_trait = lunatic
-				has_trait = sadist
-				learning >= 15
-				intrigue >= 15
-			}
+	is_shown = {
+		age >= 16
+		NOT = { has_trait = dg_witchcraft }
+		or = {
+			has_trait = cynical
+			has_trait = ambitious
+			has_trait = deceitful
+			has_trait = obsessive
+			has_trait = lunatic
+			has_trait = sadist
+			learning >= 15
+			intrigue >= 15
 		}
-
-		is_valid = {
-			gold >= 150
-			piety >= 200
-			stress < 80
-		}
-
-		on_advice = yes
-
-		effect = {
-			save_scope_as = new_witch
-			add_gold = -150
-			add_piety = -200
-			add_stress = 60
-			# Секрет ведовства: трейт 1-й ступени + скрытая метка секрета
-			add_trait = dg_witch_stage_1
-			set_variable = { name = dg_has_secret value = yes }
-			trigger_event = { id = darkgrimoire.0001 }
-		}
-
-		ai_will_do = {
-			base = 0
-			modifier = {
-				add = 20
-				gold >= 400
-				piety >= 400
-			}
-			modifier = {
-				add = 25
-				or = {
-					has_trait = cynical
-					has_trait = deceitful
-					has_trait = obsessive
-				}
-			}
-		}
-		ai_frequency = 12
 	}
 
-	# ============================================================
-	# 2. ПОВЫШЕНИЕ СТУПЕНИ ВЕДОВСТВА (1 -> 2)
-	# ============================================================
-	dg_witch_promote_1_to_2 = {
-		desc = dg_witch_promote_1_to_2_desc
-		picture = { background = LL3 }
-		icon = meditation
-		major = no
-
-		is_shown = {
-			has_trait = dg_witch_stage_1
-		}
-
-		is_valid = {
-			NOT = { has_character_modifier = dg_ritual_cooldown }
-			learning >= 10
-			gold >= 200
-			piety >= 250
-			stress < 85
-		}
-
-		on_advice = yes
-
-		effect = {
-			add_gold = -200
-			add_piety = -250
-			add_stress = 45
-			remove_trait = dg_witch_stage_1
-			add_trait = dg_witch_stage_2
-			add_character_modifier = dg_ritual_cooldown
-			trigger_event = { id = darkgrimoire.0010 }
-		}
-
-		ai_will_do = {
-			base = 10
-			modifier = { add = 20 gold >= 500 }
-			modifier = { add = 15 learning >= 15 }
-		}
-		ai_frequency = 12
+	is_valid = {
+		gold >= 150
+		piety >= 200
+		stress < 80
 	}
 
-	# 2 -> 3
-	dg_witch_promote_2_to_3 = {
-		desc = dg_witch_promote_2_to_3_desc
-		picture = { background = LL3 }
-		icon = occultism
-		major = no
-
-		is_shown = {
-			has_trait = dg_witch_stage_2
-		}
-
-		is_valid = {
-			NOT = { has_character_modifier = dg_ritual_cooldown }
-			learning >= 14
-			gold >= 300
-			piety >= 350
-			stress < 90
-		}
-
-		on_advice = yes
-
-		effect = {
-			add_gold = -300
-			add_piety = -350
-			add_stress = 55
-			remove_trait = dg_witch_stage_2
-			add_trait = dg_witch_stage_3
-			add_character_modifier = dg_ritual_cooldown
-			trigger_event = { id = darkgrimoire.0011 }
-		}
-
-		ai_will_do = {
-			base = 10
-			modifier = { add = 20 gold >= 700 }
-			modifier = { add = 15 intrigue >= 15 }
-		}
-		ai_frequency = 12
+	effect = {
+		save_scope_as = new_witch
+		remove_short_term_gold = 150
+		add_piety = -200
+		add_stress = 60
+		add_trait = dg_witchcraft
+		add_trait_xp = { trait = dg_witchcraft value = 25 }
+		set_variable = { name = dg_witch_stage value = 1 }
+		give_secret_and_save_as_secret_effect = { SECRET_TYPE = secret_witch }
+		set_variable = { name = dg_has_secret value = yes }
+		trigger_event = { id = darkgrimoire.0001 }
 	}
 
-	# 3 -> 4 (появление демона-покровителя)
-	dg_witch_promote_3_to_4 = {
-		desc = dg_witch_promote_3_to_4_desc
-		picture = { background = LL3 }
-		icon = evil_pact
-		major = yes
-
-		is_shown = {
-			has_trait = dg_witch_stage_3
-		}
-
-		is_valid = {
-			NOT = { has_character_modifier = dg_ritual_cooldown }
-			learning >= 18
-			gold >= 450
-			piety >= 500
-			stress < 95
-		}
-
-		on_advice = yes
-
-		effect = {
-			add_gold = -450
-			add_piety = -500
-			add_stress = 70
-			remove_trait = dg_witch_stage_3
-			add_trait = dg_witch_stage_4
-			add_character_modifier = dg_ritual_cooldown
-			# Демон-покровитель приходит сразу после завершения ритуала
-			trigger_event = { id = darkgrimoire.0020 days = 3 }
-		}
-
-		ai_will_do = {
-			base = 15
-			modifier = { add = 25 gold >= 1000 }
-			modifier = { add = 20 has_trait = ambitious }
-		}
-		ai_frequency = 12
+	ai_will_do = {
+		base = 0
+		modifier = { add = 20 gold >= 400 piety >= 400 }
+		modifier = { add = 25 or = { has_trait = cynical has_trait = deceitful has_trait = obsessive } }
 	}
+	ai_check_interval = 12
+}
 
-	# ============================================================
-	# 3. ОТКАЗ ТЁМНОГО ПУТИ (опционально, для ролеплея)
-	# ============================================================
-	dg_abandon_dark_path = {
-		desc = dg_abandon_dark_path_desc
-		picture = { background = LL3 }
-		icon = penitent
-		major = no
-
-		is_shown = {
-			or = {
-				has_trait = dg_witch_stage_1
-				has_trait = dg_witch_stage_2
-				has_trait = dg_witch_stage_3
-				has_trait = dg_witch_stage_4
-			}
-		}
-
-		is_valid = {
-			piety >= 300
-		}
-
-		effect = {
-			add_piety = -300
-			add_stress = 30
-			remove_trait = dg_witch_stage_1
-			remove_trait = dg_witch_stage_2
-			remove_trait = dg_witch_stage_3
-			remove_trait = dg_witch_stage_4
-			remove_character_modifier = dg_demon_patron
-			remove_character_modifier = dg_ritual_cooldown
-			remove_character_modifier = dg_dynasty_curse_cooldown
-			if = { limit = { has_variable = dg_has_secret } delete_variable = dg_has_secret }
-			trigger_event = { id = darkgrimoire.0030 }
-		}
-
-		ai_will_do = { base = 0 }
+# ПОВЫШЕНИЕ 1 -> 2
+dg_witch_promote_1_to_2 = {
+	desc = dg_witch_promote_1_to_2_desc
+	is_shown = { has_trait = dg_witchcraft var:dg_witch_stage = 1 }
+	is_valid = {
+		NOT = { has_character_modifier = dg_ritual_cooldown }
+		learning >= 10
+		gold >= 200
+		piety >= 250
+		stress < 85
 	}
+	effect = {
+		remove_short_term_gold = 200
+		add_piety = -250
+		add_stress = 45
+		set_variable = { name = dg_witch_stage value = 2 }
+		add_trait_xp = { trait = dg_witchcraft value = 25 }
+		add_character_modifier = { modifier = dg_ritual_cooldown years = 3 }
+		trigger_event = { id = darkgrimoire.0010 }
+	}
+	ai_check_interval = 12
+}
+
+# ПОВЫШЕНИЕ 2 -> 3
+dg_witch_promote_2_to_3 = {
+	desc = dg_witch_promote_2_to_3_desc
+	is_shown = { has_trait = dg_witchcraft var:dg_witch_stage = 2 }
+	is_valid = {
+		NOT = { has_character_modifier = dg_ritual_cooldown }
+		learning >= 14
+		gold >= 300
+		piety >= 350
+		stress < 90
+	}
+	effect = {
+		remove_short_term_gold = 300
+		add_piety = -350
+		add_stress = 55
+		set_variable = { name = dg_witch_stage value = 3 }
+		add_trait_xp = { trait = dg_witchcraft value = 25 }
+		add_character_modifier = { modifier = dg_ritual_cooldown years = 3 }
+		trigger_event = { id = darkgrimoire.0011 }
+	}
+	ai_check_interval = 12
+}
+
+# ПОВЫШЕНИЕ 3 -> 4
+dg_witch_promote_3_to_4 = {
+	desc = dg_witch_promote_3_to_4_desc
+	is_shown = { has_trait = dg_witchcraft var:dg_witch_stage = 3 }
+	is_valid = {
+		NOT = { has_character_modifier = dg_ritual_cooldown }
+		learning >= 18
+		gold >= 450
+		piety >= 500
+		stress < 95
+	}
+	effect = {
+		remove_short_term_gold = 450
+		add_piety = -500
+		add_stress = 70
+		set_variable = { name = dg_witch_stage value = 4 }
+		add_trait_xp = { trait = dg_witchcraft value = 25 }
+		add_character_modifier = { modifier = dg_ritual_cooldown years = 3 }
+		trigger_event = { id = darkgrimoire.0020 days = 3 }
+	}
+	ai_check_interval = 12
+}
+
+# ОТКАЗ ОТ ТЁМНОГО ПУТИ
+dg_abandon_dark_path = {
+	desc = dg_abandon_dark_path_desc
+	is_shown = { has_trait = dg_witchcraft }
+	is_valid = { piety >= 300 }
+	effect = {
+		add_piety = -300
+		add_stress = 30
+		remove_trait = dg_witchcraft
+		remove_character_modifier = dg_demon_patron
+		remove_character_modifier = dg_ritual_cooldown
+		remove_character_modifier = dg_dynasty_curse_cooldown
+		remove_variable = dg_witch_stage
+		if = { limit = { has_variable = dg_has_secret } remove_variable = dg_has_secret }
+		trigger_event = { id = darkgrimoire.0030 }
+	}
+	ai_check_interval = 12
+}
+
+# ДЕЙСТВИЯ СТУПЕНЕЙ ВЕДОВСТВА
+
+dg_stage1_whisper = {
+	desc = dg_stage1_whisper_desc
+	is_shown = { has_trait = dg_witchcraft var:dg_witch_stage = 1 }
+	is_valid = {
+		NOT = { has_character_modifier = dg_stage_action_cooldown }
+		gold >= 25
+		piety >= 25
+	}
+	effect = {
+		remove_short_term_gold = 25
+		add_piety = -25
+		add_stress = 15
+		add_learning_lifestyle_xp = 25
+		add_trait_xp = { trait = dg_witchcraft value = 10 }
+		add_character_modifier = { modifier = dg_whisper_resonance years = 1 }
+		add_character_modifier = { modifier = dg_stage_action_cooldown years = 1 }
+		trigger_event = { id = darkgrimoire.0051 }
+	}
+	ai_check_interval = 12
+}
+
+dg_stage2_blood_seal = {
+	desc = dg_stage2_blood_seal_desc
+	is_shown = { has_trait = dg_witchcraft var:dg_witch_stage >= 2 }
+	is_valid = {
+		NOT = { has_character_modifier = dg_stage_action_cooldown }
+		gold >= 75
+		piety >= 100
+	}
+	effect = {
+		remove_short_term_gold = 75
+		add_piety = -100
+		add_stress = 25
+		add_intrigue_lifestyle_xp = 25
+		add_trait_xp = { trait = dg_witchcraft value = 10 }
+		add_dread = 5
+		add_character_modifier = { modifier = dg_blood_seal years = 1 }
+		add_character_modifier = { modifier = dg_stage_action_cooldown years = 1 }
+		trigger_event = { id = darkgrimoire.0052 }
+	}
+	ai_check_interval = 12
+}
+
+dg_stage3_hex = {
+	desc = dg_stage3_hex_desc
+	is_shown = { has_trait = dg_witchcraft var:dg_witch_stage >= 3 }
+	is_valid = {
+		NOT = { has_character_modifier = dg_stage_action_cooldown }
+		gold >= 150
+		piety >= 200
+	}
+	effect = {
+		remove_short_term_gold = 150
+		add_piety = -200
+		add_stress = 35
+		add_learning_lifestyle_xp = 50
+		add_trait_xp = { trait = dg_witchcraft value = 10 }
+		add_dread = 10
+		add_character_modifier = { modifier = dg_curse_mastery years = 1 }
+		add_character_modifier = { modifier = dg_stage_action_cooldown years = 1 }
+		trigger_event = { id = darkgrimoire.0053 }
+	}
+	ai_check_interval = 12
+}
+
+dg_stage4_void_meditation = {
+	desc = dg_stage4_void_meditation_desc
+	is_shown = { has_trait = dg_witchcraft var:dg_witch_stage >= 4 }
+	is_valid = {
+		NOT = { has_character_modifier = dg_stage_action_cooldown }
+		gold >= 300
+		piety >= 300
+	}
+	effect = {
+		remove_short_term_gold = 300
+		add_piety = -300
+		add_stress = 50
+		add_trait_xp = { trait = dg_witchcraft value = 10 }
+		add_dread = 20
+		add_character_modifier = { modifier = dg_void_blessing years = 1 }
+		add_character_modifier = { modifier = dg_stage_action_cooldown years = 1 }
+		trigger_event = { id = darkgrimoire.0054 }
+	}
+	ai_check_interval = 12
 }

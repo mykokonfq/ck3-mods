@@ -1,0 +1,324 @@
+﻿standart_witch_ritual_base_cost = {
+	value = activity_minor_gold_value
+}
+
+standard_witch_ritual_cooldown_time = {
+	value = 5
+	if = {
+		limit = {
+			root.rite = { rite_has_parameter = shorten_witch_coven_cooldown_active }
+		}
+		subtract = 1
+	}
+	if = {
+		limit = {
+			root.culture = { has_cultural_parameter = more_frequent_witch_rituals }
+		}
+		subtract = 1
+	}
+}
+
+grand_rite_good_outcome_opinion_value = {
+	value = 20
+
+	scope:activity = {
+		if = {
+			limit = {
+				has_activity_option = { category = rite_option_ceremony option = rite_ceremony_normal }
+			}
+			multiply = 1.5
+		}
+		else_if = {
+			limit = {
+				has_activity_option = { category = rite_option_ceremony option = rite_ceremony_good }
+			}
+			multiply = 2
+		}
+	}
+}
+
+grand_rite_bad_outcome_opinion_value = {
+	value = grand_rite_good_outcome_opinion_value
+	multiply = -1
+}
+
+grand_rite_host_stress_loss_value = {
+	value = -20
+
+	scope:activity = {
+		if = {
+			limit = {
+				has_activity_option = { category = rite_option_ceremony option = rite_ceremony_normal }
+			}
+			add = -15
+		}
+		else_if = {
+			limit = {
+				has_activity_option = { category = rite_option_ceremony option = rite_ceremony_good }
+			}
+			add = -40
+		}
+	}
+}
+
+grand_rite_prestige_reward_value = {
+	value = minor_prestige_value
+	scope:activity = {
+		if = {
+			limit = {
+				has_activity_option = { category = rite_option_ceremony option = rite_ceremony_normal }
+			}
+			multiply = 1.5
+		}
+		else_if = {
+			limit = {
+				has_activity_option = { category = rite_option_ceremony option = rite_ceremony_good }
+			}
+			multiply = 2
+		}
+	}
+}
+
+grand_rite_piety_reward_value = {
+	value = minor_piety_value
+	scope:activity = {
+		if = {
+			limit = {
+				has_activity_option = { category = rite_option_ceremony option = rite_ceremony_normal }
+			}
+			multiply = 1.5
+		}
+		else_if = {
+			limit = {
+				has_activity_option = { category = rite_option_ceremony option = rite_ceremony_good }
+			}
+			multiply = 2
+		}
+	}
+}
+
+# Seek Forbidden Knowledge: target value of the learning duel in witchimproved.1004.
+# Scope: the host. Reads scope:grand_rite_ceremony_outcome and scope:activity when they exist.
+witch_forbidden_knowledge_difficulty_value = {
+	value = very_high_skill_rating
+	# Experienced witches read the old texts more easily
+	if = {
+		limit = {
+			has_trait = witch
+			has_trait_xp = { trait = witch value >= 100 }
+		}
+		subtract = 4
+	}
+	else_if = {
+		limit = {
+			has_trait = witch
+			has_trait_xp = { trait = witch value >= 50 }
+		}
+		subtract = 2
+	}
+	# A rite that went well steadies the mind, a botched one unsettles it
+	if = {
+		limit = { witch_improved_good_ceremony_trigger = yes }
+		subtract = 2
+	}
+	else_if = {
+		limit = { witch_improved_poor_ceremony_trigger = yes }
+		add = 2
+	}
+	# The strong brew opens the mind (and makes a failure worse, see witch_forbidden_knowledge_failure_effect)
+	if = {
+		limit = { witch_improved_strong_brew_trigger = yes }
+		subtract = 2
+	}
+	min = 8
+}
+
+# Reading with a knowledgeable guest is easier
+witch_forbidden_knowledge_guided_difficulty_value = {
+	value = witch_forbidden_knowledge_difficulty_value
+	subtract = 3
+	min = 8
+}
+
+# Below this learning the risky option is close to hopeless; the AI avoids it
+witch_forbidden_knowledge_ai_reckless_value = {
+	value = witch_forbidden_knowledge_difficulty_value
+	subtract = 5
+}
+
+# Hex Enemy: target value of the duel in witchimproved.1002. Scope: the hexer.
+witch_hex_difficulty_value = {
+	value = decent_skill_rating
+	if = {
+		limit = { witch_improved_is_master_witch_trigger = yes }
+		subtract = 4
+	}
+	else_if = {
+		limit = { witch_improved_is_adept_witch_trigger = yes }
+		subtract = 2
+	}
+	if = {
+		limit = { witch_improved_good_ceremony_trigger = yes }
+		subtract = 2
+	}
+	else_if = {
+		limit = { witch_improved_poor_ceremony_trigger = yes }
+		add = 2
+	}
+	min = 6
+}
+
+# The sickness hex is easier with a herbalist, physician or alchemist in the circle (scope:hex_helper)
+witch_hex_sickness_difficulty_value = {
+	value = witch_hex_difficulty_value
+	if = {
+		limit = { exists = scope:hex_helper }
+		subtract = 2
+	}
+	min = 6
+}
+
+witch_hex_pestilence_difficulty_value = {
+	value = witch_hex_difficulty_value
+	add = 4
+}
+
+# Chance (0-100) that the victim learns who was behind the hex. Scope: the hexer, in witchimproved.1003.
+# Reads scope:target, scope:hex_type, scope:hex_result and scope:hex_helper.
+witch_hex_discovery_chance_value = {
+	value = 25
+	subtract = intrigue
+	# A sharp victim asks the right questions
+	if = {
+		limit = { scope:target = { intrigue >= high_skill_rating } }
+		add = 10
+	}
+	# A botched hex leaves traces
+	if = {
+		limit = { NOT = { scope:hex_result = flag:success } }
+		add = 15
+	}
+	if = {
+		limit = { scope:hex_type = flag:pestilence }
+		add = 5
+	}
+	# A skilled hand hides the poison
+	if = {
+		limit = {
+			scope:hex_type = flag:sickness
+			exists = scope:hex_helper
+		}
+		subtract = 5
+	}
+	min = 5
+	max = 60
+}
+
+# The value of the character's highest skill (prowess excluded). Scope: character
+witch_improved_highest_skill_value = {
+	value = 0
+	if = {
+		limit = { highest_skill = diplomacy }
+		add = diplomacy
+	}
+	else_if = {
+		limit = { highest_skill = martial }
+		add = martial
+	}
+	else_if = {
+		limit = { highest_skill = stewardship }
+		add = stewardship
+	}
+	else_if = {
+		limit = { highest_skill = intrigue }
+		add = intrigue
+	}
+	else_if = {
+		limit = { highest_skill = learning }
+		add = learning
+	}
+}
+
+# Seek Blessing: target value of the learning duel in witchimproved.1001. Scope: the character seeking the blessing.
+witch_blessing_difficulty_value = {
+	value = 10
+	if = {
+		limit = { witch_improved_is_master_witch_trigger = yes }
+		subtract = 4
+	}
+	else_if = {
+		limit = { witch_improved_is_adept_witch_trigger = yes }
+		subtract = 2
+	}
+	if = {
+		limit = { witch_improved_good_ceremony_trigger = yes }
+		subtract = 2
+	}
+	else_if = {
+		limit = { witch_improved_poor_ceremony_trigger = yes }
+		add = 2
+	}
+	min = 4
+}
+
+# Court alchemist salary, structured like court_physician_total_salary_value (vanilla 00_court_position_values.txt).
+# Scope: the liege employing the alchemist; scope:liege is provided by the court position.
+court_alchemist_total_salary_value = {
+	value = medium_court_position_salary # Update X_salary_tooltip if script_value is changed
+	# Set to 0 with Dynasty Perk Inner Circle
+	if = {
+		limit = { court_position_inner_circle_salary_trigger = { POS = court_alchemist } }
+		multiply = {
+			value = 0
+			desc = inner_circle_salary_mod
+			format = "BASE_VALUE_FORMAT_DECIMALS_MINUS_POSITIVE"
+		}
+	}
+	# Halved with obligation hook
+	else_if = {
+		limit = {
+			court_position_obligation_hook_salary_trigger = {
+				POS = court_alchemist
+				LIEGE = scope:liege
+			}
+		}
+		multiply = {
+			value = 0.5
+			desc = obligation_hook_salary
+			format = "BASE_VALUE_FORMAT_DECIMALS_MINUS_POSITIVE"
+		}
+	}
+	# Halved salary
+	if = {
+		limit = {
+			court_position_halved_salary_trigger = { POS = court_alchemist }
+		}
+		multiply = {
+			value = 0.5
+			desc = court_position_halved_salary
+			format = "BASE_VALUE_FORMAT_DECIMALS_MINUS_POSITIVE"
+		}
+	}
+	# Increased salary
+	if = {
+		limit = {
+			court_position_increased_salary_trigger = { POS = court_alchemist }
+		}
+		multiply = {
+			value = 1.5
+			desc = court_position_increased_salary
+			format = "BASE_VALUE_FORMAT_DECIMALS_MINUS_POSITIVE"
+		}
+	}
+	#You're working with LAAMPS now
+	if = {
+		limit = { 
+			scope:liege ?= { government_has_flag = government_is_landless_adventurer }
+		}
+		multiply = {
+			value = 0
+			desc = court_position_laamps_free
+			format = "BASE_VALUE_FORMAT_DECIMALS_MINUS_POSITIVE"
+		}
+	}
+}

@@ -1,0 +1,963 @@
+﻿
+#Grand rite choice
+grand_rite_good_outcome = {
+	scope:activity = {
+		every_attending_character = {
+			limit = { this != root }
+			custom = every_grand_rite_participant
+			add_opinion = {
+				target = root
+				modifier = impressed_opinion
+				opinion = grand_rite_good_outcome_opinion_value
+			}
+		}
+	}
+}
+
+grand_rite_poor_outcome = {
+	scope:activity = {
+		every_attending_character = {
+			limit = { this != root }
+			custom = every_grand_rite_participant
+			add_opinion = {
+				target = root
+				modifier = disappointed_opinion
+				opinion = grand_rite_bad_outcome_opinion_value
+			}
+		}
+	}
+	add_stress = minor_stress_gain
+}
+
+hosted_successful_witch_coven_new_effect = {
+	# Piety gain from Tenets.
+	if = {
+		limit = {
+			rite = { rite_has_parameter = piety_from_witch_coven_active }
+		}
+		add_piety = grand_rite_piety_reward_value
+	}
+
+	# prestige gain from culture
+	if = {
+		limit = {
+			culture = { has_cultural_parameter = witch_trait_more_valued }
+		}
+		add_prestige = grand_rite_prestige_reward_value
+	}
+
+	witch_improved_witchcraft_trait_xp_gain_effect = yes
+}
+
+attended_successful_witch_coven_new_effect = {# witch trait xp gain
+	witch_improved_witchcraft_trait_xp_gain_effect = yes
+}
+
+disburse_witch_ritual_participant_rewards_effect = {
+	save_temporary_scope_as = participant
+	scope:activity = {
+		add_activity_log_entry = {
+			key = host_witch_ritual
+			tags = { completed }
+			# this line below adds the entry to the Effects section of the conclusion UI
+			show_in_conclusion = yes
+			character = scope:participant
+
+			scope:participant = {
+				attended_successful_witch_coven_new_effect = yes
+			}
+		}
+	}
+}
+
+disburse_witch_ritual_host_rewards_effect = {
+	scope:activity = {
+		add_activity_log_entry = {
+			key = host_witch_ritual
+			tags = { completed }
+			# this line below adds the entry to the Effects section of the conclusion UI
+			show_in_conclusion = yes
+			character = scope:host
+			
+			scope:host = {
+				add_stress = grand_rite_host_stress_loss_value
+				hosted_successful_witch_coven_new_effect = yes
+			}
+		}
+	}
+	pam_vows_of_poverty_host_completion_piety_effect = yes
+}
+
+witch_improved_witchcraft_trait_xp_gain_effect = {
+	add_trait_xp = {
+		trait = witch
+		value = {
+			# from age 16-66 potential of 10 grand rites with avrg of 7.5, you can also attend others grand rites as well
+			integer_range = {
+				min = 5
+				max = 10
+			}
+		}
+	}
+}
+
+# Brew option of the Grand Rite (category rite_option_brew).
+# Scope: the host. Run from the ritual phase on_end, so scope:activity and scope:host exist.
+# Saves scope:brew_helper (an attending herbalist or court physician, if any) for the event portraits.
+witch_improved_brew_outcome_effect = {
+	scope:activity = {
+		random_attending_character = {
+			limit = {
+				NOT = { this = scope:host }
+				witch_improved_brew_helper_trigger = yes
+			}
+			save_scope_as = brew_helper
+		}
+	}
+	if = {
+		limit = {
+			scope:activity = {
+				has_activity_option = { category = rite_option_brew option = rite_brew_tea }
+			}
+		}
+		trigger_event = witchimproved.1010
+	}
+	else_if = {
+		limit = {
+			scope:activity = {
+				has_activity_option = { category = rite_option_brew option = rite_brew_strong }
+			}
+		}
+		# Risky: a sick host can be cured, get a small boost, or get worse. A healthy host can also have a bad trip.
+		if = {
+			limit = { has_treatable_disease_trigger = yes }
+			random_list = {
+				40 = { trigger_event = witchimproved.1011 } # cured
+				30 = { trigger_event = witchimproved.1013 } # not cured, small health boost
+				30 = { trigger_event = witchimproved.1014 } # symptoms worsen
+			}
+		}
+		else = {
+			random_list = {
+				85 = { trigger_event = witchimproved.1012 } # medium health boost
+				15 = { trigger_event = witchimproved.1014 } # bad trip
+			}
+		}
+	}
+}
+
+# Cures the most serious treatable disease (same list as has_treatable_disease_trigger). Scope: character
+witch_improved_cure_worst_disease_effect = {
+	if = {
+		limit = { has_trait = bubonic_plague }
+		recover_from_disease_effect = { DISEASE = bubonic_plague }
+	}
+	else_if = {
+		limit = { has_trait = cancer }
+		recover_from_disease_effect = { DISEASE = cancer }
+	}
+	else_if = {
+		limit = { has_trait = smallpox }
+		recover_from_disease_effect = { DISEASE = smallpox }
+	}
+	else_if = {
+		limit = { has_trait = measles }
+		recover_from_disease_effect = { DISEASE = measles }
+	}
+	else_if = {
+		limit = { has_trait = dysentery }
+		recover_from_disease_effect = { DISEASE = dysentery }
+	}
+	else_if = {
+		limit = { has_trait = ergotism }
+		recover_from_disease_effect = { DISEASE = ergotism }
+	}
+	else_if = {
+		limit = { has_trait = consumption }
+		recover_from_disease_effect = { DISEASE = consumption }
+	}
+	else_if = {
+		limit = { has_trait = typhus }
+		recover_from_disease_effect = { DISEASE = typhus }
+	}
+	else_if = {
+		limit = { has_trait = great_pox }
+		recover_from_disease_effect = { DISEASE = great_pox }
+	}
+	else_if = {
+		limit = { has_trait = pneumonic }
+		recover_from_disease_effect = { DISEASE = pneumonic }
+	}
+	else_if = {
+		limit = { has_trait = leper }
+		recover_from_disease_effect = { DISEASE = leper }
+	}
+	else_if = {
+		limit = { has_trait = gout_ridden }
+		recover_from_disease_effect = { DISEASE = gout_ridden }
+	}
+	else_if = {
+		limit = { has_trait = ill }
+		recover_from_disease_effect = { DISEASE = ill }
+	}
+}
+
+# Adds lifestyle XP to the character's current lifestyle focus. Scope: character. XP = amount.
+# The wanderer lifestyle gets double, as it did in the original event.
+witch_improved_add_current_lifestyle_xp_effect = {
+	if = {
+		limit = { has_lifestyle = diplomacy_lifestyle }
+		add_diplomacy_lifestyle_xp = $XP$
+	}
+	else_if = {
+		limit = { has_lifestyle = martial_lifestyle }
+		add_martial_lifestyle_xp = $XP$
+	}
+	else_if = {
+		limit = { has_lifestyle = stewardship_lifestyle }
+		add_stewardship_lifestyle_xp = $XP$
+	}
+	else_if = {
+		limit = { has_lifestyle = intrigue_lifestyle }
+		add_intrigue_lifestyle_xp = $XP$
+	}
+	else_if = {
+		limit = { has_lifestyle = learning_lifestyle }
+		add_learning_lifestyle_xp = $XP$
+	}
+	else_if = {
+		limit = { has_lifestyle = wanderer_lifestyle }
+		add_wanderer_lifestyle_xp = {
+			value = $XP$
+			multiply = 2
+		}
+	}
+}
+
+# Adds perk points to the character's current lifestyle focus. Scope: character. POINTS = amount (wanderer gets double).
+witch_improved_add_current_lifestyle_perk_effect = {
+	if = {
+		limit = { has_lifestyle = diplomacy_lifestyle }
+		add_diplomacy_lifestyle_perk_points = $POINTS$
+	}
+	else_if = {
+		limit = { has_lifestyle = martial_lifestyle }
+		add_martial_lifestyle_perk_points = $POINTS$
+	}
+	else_if = {
+		limit = { has_lifestyle = stewardship_lifestyle }
+		add_stewardship_lifestyle_perk_points = $POINTS$
+	}
+	else_if = {
+		limit = { has_lifestyle = intrigue_lifestyle }
+		add_intrigue_lifestyle_perk_points = $POINTS$
+	}
+	else_if = {
+		limit = { has_lifestyle = learning_lifestyle }
+		add_learning_lifestyle_perk_points = $POINTS$
+	}
+	else_if = {
+		limit = { has_lifestyle = wanderer_lifestyle }
+		add_wanderer_lifestyle_perk_points = {
+			value = $POINTS$
+			multiply = 2
+		}
+	}
+}
+
+# Seek Forbidden Knowledge, risky option succeeded. Scope: the host.
+witch_forbidden_knowledge_full_reward_effect = {
+	if = {
+		limit = {
+			has_trait = witch
+			has_trait_xp = { trait = witch value >= 100 }
+		}
+		witch_improved_add_current_lifestyle_perk_effect = { POINTS = 2 }
+	}
+	else = {
+		witch_improved_add_current_lifestyle_perk_effect = { POINTS = 1 }
+		witch_improved_add_current_lifestyle_xp_effect = { XP = 500 }
+	}
+}
+
+# Seek Forbidden Knowledge, risky option failed: one grounded bad outcome, shown as a toast. Scope: the host.
+# Permanent traits are rare; the strong brew makes them more likely.
+witch_forbidden_knowledge_failure_effect = {
+	random_list = {
+		35 = {
+			show_chance = no
+			send_interface_toast = {
+				title = witchimproved.1004.a.bad
+				add_character_modifier = {
+					modifier = witch_knowledge_sleepless_modifier
+					years = 1
+				}
+			}
+		}
+		25 = {
+			show_chance = no
+			send_interface_toast = {
+				title = witchimproved.1004.a.bad
+				add_stress = major_stress_gain
+			}
+		}
+		20 = {
+			show_chance = no
+			send_interface_toast = {
+				title = witchimproved.1004.a.bad
+				add_character_modifier = {
+					modifier = witch_knowledge_muddled_modifier
+					years = 2
+				}
+			}
+		}
+		15 = {
+			trigger = { can_contract_disease_trigger = { DISEASE = ill } }
+			show_chance = no
+			send_interface_toast = {
+				title = witchimproved.1004.a.bad
+				contract_disease_effect = { DISEASE = ill TREATMENT_EVENT = yes }
+			}
+		}
+		5 = {
+			trigger = {
+				NOR = {
+					has_trait = paranoid
+					has_trait = trusting
+				}
+			}
+			modifier = {
+				witch_improved_strong_brew_trigger = yes
+				add = 5
+			}
+			show_chance = no
+			send_interface_toast = {
+				title = witchimproved.1004.a.bad
+				add_trait = paranoid
+			}
+		}
+		10 = {
+			trigger = {
+				witch_improved_strong_brew_trigger = yes
+				NOT = { has_trait = lunatic }
+			}
+			show_chance = no
+			send_interface_toast = {
+				title = witchimproved.1004.a.bad
+				add_trait = lunatic_1
+			}
+		}
+	}
+}
+
+###################
+# HEX ENEMY INTENT
+###################
+# Flow: witch.3014 (after) -> witchimproved.1005 (victim) -> witchimproved.1002 (hex) -> witchimproved.1003 (lands weeks later)
+# Saved scopes carried through that chain: hexer, target, hex_helper (optional), hex_type, hex_result
+
+# Builds the victim list for witchimproved.1005: murder scheme targets first, then rivals.
+# Scope: the hexer. Saves scope:hexer, scope:hex_candidate_1..4 and scope:hex_has_passed_over (flag:yes/no).
+# Victims the player passed over with "someone else" carry the timed flag witch_hex_passed_over.
+witch_hex_find_candidates_effect = {
+	save_scope_as = hexer
+	# The event can fire again, so start clean
+	if = {
+		limit = { exists = scope:hex_candidate_1 }
+		clear_saved_scope = hex_candidate_1
+	}
+	if = {
+		limit = { exists = scope:hex_candidate_2 }
+		clear_saved_scope = hex_candidate_2
+	}
+	if = {
+		limit = { exists = scope:hex_candidate_3 }
+		clear_saved_scope = hex_candidate_3
+	}
+	if = {
+		limit = { exists = scope:hex_candidate_4 }
+		clear_saved_scope = hex_candidate_4
+	}
+	if = {
+		limit = {
+			OR = {
+				any_relation = {
+					type = rival
+					has_character_flag = witch_hex_passed_over
+				}
+				any_scheme = {
+					type = murder
+					scheme_target_character = { has_character_flag = witch_hex_passed_over }
+				}
+			}
+		}
+		save_scope_value_as = { name = hex_has_passed_over value = flag:yes }
+	}
+	else = {
+		save_scope_value_as = { name = hex_has_passed_over value = flag:no }
+	}
+
+	every_scheme = {
+		type = murder
+		scheme_target_character = {
+			if = {
+				limit = {
+					is_alive = yes
+					NOT = { has_character_flag = witch_hex_passed_over }
+					NOT = { is_in_list = hex_candidates }
+				}
+				add_to_temporary_list = hex_candidates
+			}
+		}
+	}
+	every_relation = {
+		type = rival
+		limit = {
+			NOT = { has_character_flag = witch_hex_passed_over }
+			NOT = { is_in_list = hex_candidates }
+		}
+		add_to_temporary_list = hex_candidates
+	}
+	every_in_list = {
+		list = hex_candidates
+		if = {
+			limit = { NOT = { exists = scope:hex_candidate_1 } }
+			save_scope_as = hex_candidate_1
+		}
+		else_if = {
+			limit = { NOT = { exists = scope:hex_candidate_2 } }
+			save_scope_as = hex_candidate_2
+		}
+		else_if = {
+			limit = { NOT = { exists = scope:hex_candidate_3 } }
+			save_scope_as = hex_candidate_3
+		}
+		else_if = {
+			limit = { NOT = { exists = scope:hex_candidate_4 } }
+			save_scope_as = hex_candidate_4
+		}
+	}
+}
+
+# Scope: the hexer
+witch_hex_clear_passed_over_effect = {
+	every_relation = {
+		type = rival
+		limit = { has_character_flag = witch_hex_passed_over }
+		remove_character_flag = witch_hex_passed_over
+	}
+	every_scheme = {
+		type = murder
+		scheme_target_character = {
+			if = {
+				limit = { has_character_flag = witch_hex_passed_over }
+				remove_character_flag = witch_hex_passed_over
+			}
+		}
+	}
+}
+
+# Scope: the hexer. VICTIM = the chosen candidate scope
+witch_hex_choose_victim_effect = {
+	$VICTIM$ = { save_scope_as = target }
+	hidden_effect = {
+		witch_hex_clear_passed_over_effect = yes
+	}
+	trigger_event = witchimproved.1002
+}
+
+# Run in the immediate of witchimproved.1002. Scope: the hexer.
+# Saves scope:hex_helper when a herbalist, physician or alchemist is in the circle.
+witch_hex_prepare_effect = {
+	save_scope_as = hexer
+	if = {
+		limit = { exists = scope:hex_helper }
+		clear_saved_scope = hex_helper
+	}
+	scope:activity = {
+		random_attending_character = {
+			limit = {
+				NOT = { this = scope:hexer }
+				witch_improved_brew_helper_trigger = yes
+			}
+			save_scope_as = hex_helper
+		}
+	}
+}
+
+# The duel of witchimproved.1002 failed: the hex either comes to nothing or turns on the hexer
+witch_hex_roll_failure_effect = {
+	random_list = {
+		65 = {
+			save_scope_value_as = { name = hex_result value = flag:fizzle }
+		}
+		35 = {
+			save_scope_value_as = { name = hex_result value = flag:backfire }
+		}
+	}
+}
+
+# Scope: the hexer
+witch_hex_murder_tooltip_effect = {
+	if = {
+		limit = { is_scheming_against = { target = scope:target type = murder } }
+		custom_tooltip = witchimproved.1002.murder.tt
+	}
+}
+
+# A hex that took hold helps a murder scheme against the same victim. Scope: the hexer
+witch_hex_murder_scheme_bonus_effect = {
+	random_scheme = {
+		type = murder
+		limit = {
+			scheme_target_character = scope:target
+			NOT = { has_scheme_modifier = witch_hexed_target_scheme_modifier }
+		}
+		add_scheme_modifier = { type = witch_hexed_target_scheme_modifier }
+	}
+}
+
+# Despair: the victim hears that a coven has cursed them, and fear does the rest.
+# Scope: the victim. Reads scope:hexer. Deterministic, so it can also be shown as a tooltip.
+witch_hex_despair_effect = {
+	if = {
+		limit = {
+			OR = {
+				has_trait = brave
+				has_trait = cynical
+			}
+		}
+		add_stress = medium_stress_gain
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_trait = craven
+				has_trait = paranoid
+				has_trait = zealous
+			}
+		}
+		add_stress = massive_stress_gain
+	}
+	else = {
+		add_stress = major_stress_gain
+	}
+	if = {
+		limit = { scope:hexer = { witch_improved_is_master_witch_trigger = yes } }
+		add_character_modifier = {
+			modifier = witch_hex_dread_modifier
+			years = 4
+		}
+	}
+	else_if = {
+		limit = { scope:hexer = { witch_improved_is_adept_witch_trigger = yes } }
+		add_character_modifier = {
+			modifier = witch_hex_dread_modifier
+			years = 3
+		}
+	}
+	else = {
+		add_character_modifier = {
+			modifier = witch_hex_dread_modifier
+			years = 2
+		}
+	}
+}
+
+# Sickness: a tainted gift from a coven member. Scope: the victim. Reads scope:hexer.
+witch_hex_sickness_effect = {
+	if = {
+		limit = { scope:hexer = { witch_improved_is_master_witch_trigger = yes } }
+		add_character_modifier = {
+			modifier = witch_curse_weakness
+			months = 24
+		}
+	}
+	else_if = {
+		limit = { scope:hexer = { witch_improved_is_adept_witch_trigger = yes } }
+		add_character_modifier = {
+			modifier = witch_curse_weakness
+			months = 18
+		}
+	}
+	else = {
+		add_character_modifier = {
+			modifier = witch_curse_weakness
+			months = 12
+		}
+	}
+}
+
+# Pestilence: infected goods carried into a capital. Only the milder diseases. Scope: province
+witch_hex_epidemic_outbreak_effect = {
+	random_list = {
+		40 = {
+			show_chance = no
+			create_epidemic_outbreak = {
+				type = measles
+				intensity = minor
+			}
+		}
+		30 = {
+			show_chance = no
+			create_epidemic_outbreak = {
+				type = dysentery
+				intensity = minor
+			}
+		}
+		20 = {
+			show_chance = no
+			create_epidemic_outbreak = {
+				type = consumption
+				intensity = minor
+			}
+		}
+		10 = {
+			show_chance = no
+			create_epidemic_outbreak = {
+				type = typhus
+				intensity = minor
+			}
+		}
+	}
+}
+
+# The hex turned on the hexer: a weaker version of what was meant for the victim. Scope: the hexer
+witch_hex_backfire_effect = {
+	if = {
+		limit = { scope:hex_type = flag:despair }
+		add_stress = medium_stress_gain
+		add_character_modifier = {
+			modifier = witch_hex_dread_modifier
+			years = 1
+		}
+	}
+	else_if = {
+		limit = {
+			scope:hex_type = flag:pestilence
+			exists = capital_province
+		}
+		capital_province = { witch_hex_epidemic_outbreak_effect = yes }
+	}
+	else = {
+		add_character_modifier = {
+			modifier = witch_curse_weakness
+			months = 6
+		}
+	}
+}
+
+# The victim learns who was behind it. Scope: the hexer
+witch_hex_discovered_effect = {
+	send_interface_toast = {
+		title = witchimproved.1003.discovered.t
+		left_icon = scope:target
+		scope:target = {
+			add_opinion = {
+				target = scope:hexer
+				modifier = witch_hexed_me_opinion
+			}
+		}
+		# ...and what the hexer is
+		random_secret = {
+			type = secret_witch
+			limit = {
+				NOT = { is_known_by = scope:target }
+			}
+			reveal_to = scope:target
+		}
+	}
+	scope:target = {
+		send_interface_toast = {
+			title = witchimproved.1003.target.discovered.t
+			left_icon = scope:hexer
+			show_as_tooltip = {
+				add_opinion = {
+					target = scope:hexer
+					modifier = witch_hexed_me_opinion
+				}
+			}
+		}
+	}
+}
+
+###################
+# SEEK BLESSING INTENT
+###################
+# Flow: witch.3014 (after) -> witchimproved.1001. The boons last half as long for guests as for the host.
+
+# Grants a blessing boon as a toast. Scope: the character seeking the blessing.
+# MODIFIER = boon, HOST_MONTHS / GUEST_MONTHS = duration, TITLE = toast title, ICON = character shown on the toast.
+# A boon is never stacked: the host's is renewed, a guest who already has it keeps the one they have.
+witch_blessing_add_boon_effect = {
+	if = {
+		limit = {
+			has_character_modifier = $MODIFIER$
+			NOT = { this = scope:host }
+		}
+		custom_tooltip = witchimproved.1001.already.tt
+	}
+	else = {
+		send_interface_toast = {
+			title = $TITLE$
+			left_icon = $ICON$
+			hidden_effect = {
+				if = {
+					limit = { has_character_modifier = $MODIFIER$ }
+					remove_character_modifier = $MODIFIER$
+				}
+			}
+			if = {
+				limit = { this = scope:host }
+				add_character_modifier = {
+					modifier = $MODIFIER$
+					months = $HOST_MONTHS$
+				}
+			}
+			else = {
+				add_character_modifier = {
+					modifier = $MODIFIER$
+					months = $GUEST_MONTHS$
+				}
+			}
+		}
+	}
+}
+
+# The boon of a teacher slot. SKILL = scope:blessing_skill_N, TEACHER = scope:blessing_teacher_N, the rest as above.
+witch_blessing_teacher_boon_effect = {
+	if = {
+		limit = { $SKILL$ = flag:diplomacy }
+		witch_blessing_add_boon_effect = { MODIFIER = witch_blessing_diplomacy_boon HOST_MONTHS = $HOST_MONTHS$ GUEST_MONTHS = $GUEST_MONTHS$ TITLE = $TITLE$ ICON = $TEACHER$ }
+	}
+	else_if = {
+		limit = { $SKILL$ = flag:martial }
+		witch_blessing_add_boon_effect = { MODIFIER = witch_blessing_martial_boon HOST_MONTHS = $HOST_MONTHS$ GUEST_MONTHS = $GUEST_MONTHS$ TITLE = $TITLE$ ICON = $TEACHER$ }
+	}
+	else_if = {
+		limit = { $SKILL$ = flag:stewardship }
+		witch_blessing_add_boon_effect = { MODIFIER = witch_blessing_stewardship_boon HOST_MONTHS = $HOST_MONTHS$ GUEST_MONTHS = $GUEST_MONTHS$ TITLE = $TITLE$ ICON = $TEACHER$ }
+	}
+	else_if = {
+		limit = { $SKILL$ = flag:intrigue }
+		witch_blessing_add_boon_effect = { MODIFIER = witch_blessing_intrigue_boon HOST_MONTHS = $HOST_MONTHS$ GUEST_MONTHS = $GUEST_MONTHS$ TITLE = $TITLE$ ICON = $TEACHER$ }
+	}
+	else_if = {
+		limit = { $SKILL$ = flag:learning }
+		witch_blessing_add_boon_effect = { MODIFIER = witch_blessing_learning_boon HOST_MONTHS = $HOST_MONTHS$ GUEST_MONTHS = $GUEST_MONTHS$ TITLE = $TITLE$ ICON = $TEACHER$ }
+	}
+}
+
+# Remembers which skill a teacher slot teaches. Scope: the teacher. SLOT = 1, 2 or 3
+witch_blessing_save_slot_skill_effect = {
+	if = {
+		limit = {
+			exists = scope:blessing_best_diplomacy
+			this = scope:blessing_best_diplomacy
+		}
+		save_scope_value_as = { name = blessing_skill_$SLOT$ value = flag:diplomacy }
+	}
+	else_if = {
+		limit = {
+			exists = scope:blessing_best_martial
+			this = scope:blessing_best_martial
+		}
+		save_scope_value_as = { name = blessing_skill_$SLOT$ value = flag:martial }
+	}
+	else_if = {
+		limit = {
+			exists = scope:blessing_best_stewardship
+			this = scope:blessing_best_stewardship
+		}
+		save_scope_value_as = { name = blessing_skill_$SLOT$ value = flag:stewardship }
+	}
+	else_if = {
+		limit = {
+			exists = scope:blessing_best_intrigue
+			this = scope:blessing_best_intrigue
+		}
+		save_scope_value_as = { name = blessing_skill_$SLOT$ value = flag:intrigue }
+	}
+	else_if = {
+		limit = {
+			exists = scope:blessing_best_learning
+			this = scope:blessing_best_learning
+		}
+		save_scope_value_as = { name = blessing_skill_$SLOT$ value = flag:learning }
+	}
+}
+
+# Run in the immediate of witchimproved.1001. Scope: the character seeking the blessing.
+# Finds the soulmate, the healer and the best guest in each skill, and offers the three most skilled as teachers.
+# Saves (all optional): scope:sex_partner, scope:health_expert, scope:blessing_teacher_1..3 with scope:blessing_skill_1..3,
+# scope:blessing_right_portrait.
+witch_blessing_prepare_effect = {
+	save_scope_as = blessing_seeker
+	scope:activity = {
+		# Your soulmate, if they are here and willing
+		if = {
+			limit = {
+				scope:blessing_seeker = { witch_3014_can_have_sex_trigger = yes }
+				any_attending_character = { has_relation_soulmate = scope:blessing_seeker }
+			}
+			random_attending_character = {
+				limit = {
+					witch_3014_loved_sex_partner_trigger = yes
+					has_relation_soulmate = scope:blessing_seeker
+				}
+				save_scope_as = sex_partner
+			}
+		}
+
+		# The most learned healer in the circle
+		ordered_attending_character = {
+			limit = {
+				NOT = { this = scope:blessing_seeker }
+				NOT = { has_relation_soulmate = scope:blessing_seeker }
+				OR = {
+					has_trait = lifestyle_herbalist
+					has_trait = lifestyle_mystic
+					has_trait = lifestyle_physician
+				}
+			}
+			order_by = learning
+			position = 0
+			check_range_bounds = no
+			save_scope_as = health_expert
+		}
+
+		# The best guest in each skill
+		ordered_attending_character = {
+			limit = {
+				NOT = { this = scope:blessing_seeker }
+				NOT = { has_relation_soulmate = scope:blessing_seeker }
+				trigger_if = {
+					limit = { exists = scope:health_expert }
+					NOT = { this = scope:health_expert }
+				}
+				highest_skill = diplomacy
+				NOT = { is_in_list = blessing_teachers }
+			}
+			order_by = diplomacy
+			position = 0
+			check_range_bounds = no
+			save_scope_as = blessing_best_diplomacy
+			add_to_temporary_list = blessing_teachers
+		}
+		ordered_attending_character = {
+			limit = {
+				NOT = { this = scope:blessing_seeker }
+				NOT = { has_relation_soulmate = scope:blessing_seeker }
+				trigger_if = {
+					limit = { exists = scope:health_expert }
+					NOT = { this = scope:health_expert }
+				}
+				highest_skill = martial
+				NOT = { is_in_list = blessing_teachers }
+			}
+			order_by = martial
+			position = 0
+			check_range_bounds = no
+			save_scope_as = blessing_best_martial
+			add_to_temporary_list = blessing_teachers
+		}
+		ordered_attending_character = {
+			limit = {
+				NOT = { this = scope:blessing_seeker }
+				NOT = { has_relation_soulmate = scope:blessing_seeker }
+				trigger_if = {
+					limit = { exists = scope:health_expert }
+					NOT = { this = scope:health_expert }
+				}
+				highest_skill = stewardship
+				NOT = { is_in_list = blessing_teachers }
+			}
+			order_by = stewardship
+			position = 0
+			check_range_bounds = no
+			save_scope_as = blessing_best_stewardship
+			add_to_temporary_list = blessing_teachers
+		}
+		ordered_attending_character = {
+			limit = {
+				NOT = { this = scope:blessing_seeker }
+				NOT = { has_relation_soulmate = scope:blessing_seeker }
+				trigger_if = {
+					limit = { exists = scope:health_expert }
+					NOT = { this = scope:health_expert }
+				}
+				highest_skill = intrigue
+				NOT = { is_in_list = blessing_teachers }
+			}
+			order_by = intrigue
+			position = 0
+			check_range_bounds = no
+			save_scope_as = blessing_best_intrigue
+			add_to_temporary_list = blessing_teachers
+		}
+		ordered_attending_character = {
+			limit = {
+				NOT = { this = scope:blessing_seeker }
+				NOT = { has_relation_soulmate = scope:blessing_seeker }
+				trigger_if = {
+					limit = { exists = scope:health_expert }
+					NOT = { this = scope:health_expert }
+				}
+				highest_skill = learning
+				NOT = { is_in_list = blessing_teachers }
+			}
+			order_by = learning
+			position = 0
+			check_range_bounds = no
+			save_scope_as = blessing_best_learning
+			add_to_temporary_list = blessing_teachers
+		}
+	}
+
+	# The three most skilled of them become the teachers on offer (a slot is only filled when the list has that many people: a position past the end is capped to the last entry, which would repeat a person)
+	if = {
+		limit = { list_size = { name = blessing_teachers value >= 1 } }
+		ordered_in_list = {
+			list = blessing_teachers
+			order_by = witch_improved_highest_skill_value
+			position = 0
+			check_range_bounds = no
+			save_scope_as = blessing_teacher_1
+			witch_blessing_save_slot_skill_effect = { SLOT = 1 }
+		}
+	}
+	if = {
+		limit = { list_size = { name = blessing_teachers value >= 2 } }
+		ordered_in_list = {
+			list = blessing_teachers
+			order_by = witch_improved_highest_skill_value
+			position = 1
+			check_range_bounds = no
+			save_scope_as = blessing_teacher_2
+			witch_blessing_save_slot_skill_effect = { SLOT = 2 }
+		}
+	}
+	if = {
+		limit = { list_size = { name = blessing_teachers value >= 3 } }
+		ordered_in_list = {
+			list = blessing_teachers
+			order_by = witch_improved_highest_skill_value
+			position = 2
+			check_range_bounds = no
+			save_scope_as = blessing_teacher_3
+			witch_blessing_save_slot_skill_effect = { SLOT = 3 }
+		}
+	}
+
+	if = {
+		limit = { exists = scope:health_expert }
+		scope:health_expert = { save_scope_as = blessing_right_portrait }
+	}
+	else_if = {
+		limit = {
+			exists = scope:sex_partner
+			has_relation_soulmate = scope:sex_partner
+		}
+		scope:sex_partner = { save_scope_as = blessing_right_portrait }
+	}
+}
